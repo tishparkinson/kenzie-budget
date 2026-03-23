@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Broke Vibes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0f0f14;--card:#1a1a24;--card2:#21212e;--border:#2e2e40;
+  --text:#f0eeff;--muted:#9d9dbf;--soft:#3a3a52;
+  --rose:#ff6b8a;--mint:#3dd6a3;--gold:#f5c842;--sky:#5db8ff;--lilac:#c084fc;
+  --red:#ff4d6d;--green:#22c98a;
+  --shadow:0 4px 24px rgba(0,0,0,.4);--r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+.hdr{padding:24px 28px 20px;background:linear-gradient(135deg,#1a0a2e 0%,#0f1a2e 100%);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.hdr-brand{display:flex;align-items:center;gap:14px;}
+.hdr-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lilac));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.hdr-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);}
+.hdr-sub{font-size:12px;color:var(--muted);margin-top:1px;}
+.hdr-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:7px 15px;border-radius:20px;border:none;cursor:pointer;transition:all .18s;white-space:nowrap;}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose);}
+.btn-rose{background:var(--rose);color:#fff;}
+.btn-rose:hover{filter:brightness(1.1);}
+.btn-mint{background:var(--mint);color:#0f0f14;}
+.btn-mint:hover{filter:brightness(1.08);}
+.btn-sm{padding:5px 11px;font-size:11px;}
+
+
+/* CHECKLIST STRIP */
+.chk-strip{background:#141420;border-bottom:1px solid var(--border);padding:0;}
+.chk-strip-inner{max-width:1120px;margin:0 auto;padding:0 18px;}
+.chk-toggle{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:11px 0;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);}
+.chk-toggle-left{display:flex;align-items:center;gap:10px;}
+.chk-toggle-title{font-size:13px;font-weight:700;color:var(--text);}
+.chk-toggle-sub{font-size:11px;color:var(--muted);}
+.chk-toggle-arrow{font-size:13px;color:var(--muted);transition:transform .25s;}
+.chk-toggle-arrow.open{transform:rotate(180deg);}
+.chk-body{display:none;padding:0 0 14px;}
+.chk-body.open{display:block;}
+.chk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.chk-col h4{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px;}
+.chk-col ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.chk-col li{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:var(--muted);}
+.chk-col li .chk-icon{flex-shrink:0;font-size:14px;margin-top:-1px;}
+.chk-col li strong{color:var(--text);}
+.chk-daily h4{color:var(--rose);}
+.chk-weekly h4{color:var(--gold);}
+.chk-monthly h4{color:var(--mint);}
+
+
+/* GAS TAB */
+.city-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:5px;}
+.city-btn:hover{border-color:var(--gold);color:var(--gold);}
+.city-mi{font-size:10px;color:var(--muted);font-weight:400;}
+.trip-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 12px;}
+.trip-date{font-size:12px;color:var(--muted);width:90px;flex-shrink:0;}
+.trip-cost{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;flex-shrink:0;}
+.trip-mi{font-size:11px;color:var(--muted);}
+.trip-log{font-size:11px;font-weight:700;padding:4px 10px;border-radius:7px;border:none;cursor:pointer;flex-shrink:0;}
+.trip-log-btn{background:rgba(61,214,163,.15);color:var(--mint);border:1px solid var(--mint);}
+.trip-log-btn:hover{background:var(--mint);color:#0f0f14;}
+.trip-logged{background:rgba(61,214,163,.08);color:var(--mint);border:1px solid rgba(61,214,163,.3);opacity:.7;}
+
+/* MONTH TABS */
+.mbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;display:flex;overflow-x:auto;align-items:center;gap:0;}
+.mtab{font-size:13px;font-weight:600;padding:13px 18px;border:none;background:none;cursor:pointer;color:#b8b8d8;border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;}
+.mtab:hover{color:var(--text);}
+.mtab.active{color:var(--rose);border-bottom-color:var(--rose);}
+.mtab-add{font-size:20px;color:var(--muted);padding:8px 13px;border:none;background:none;cursor:pointer;line-height:1;}
+.mtab-add:hover{color:var(--rose);}
+
+/* WRAP */
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 64px;}
+
+/* VIEW TABS */
+.vtabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap;}
+.vtab{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:7px 15px;border-radius:20px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);transition:all .18s;}
+.vtab:hover{border-color:var(--rose);color:var(--rose);}
+.vtab.on{background:var(--rose);color:#fff;border-color:var(--rose);}
+
+/* CARDS */
+.sc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-bottom:20px;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);}
+.sc .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.9px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.sc .val{font-family:'Playfair Display',serif;font-size:22px;}
+.sc .sub{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* SECTION */
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px;}
+.sec-head{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.sec-head h3{font-family:'Playfair Display',serif;font-size:16px;}
+.sec-sub{font-size:12px;color:var(--muted);}
+
+/* PIE CHART */
+.chart-wrap{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 22px;align-items:center;}
+@media(max-width:580px){.chart-wrap{grid-template-columns:1fr;}}
+.pie-svg{display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));}
+.pie-legend{display:flex;flex-direction:column;gap:9px;}
+.pie-leg-row{display:flex;align-items:center;gap:10px;}
+.pie-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.pie-lbl{font-size:13px;font-weight:500;flex:1;}
+.pie-amt{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;}
+.pie-pct{font-size:11px;color:var(--muted);margin-left:4px;}
+
+/* NEEDS VS WANTS */
+.nvw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+@media(max-width:600px){.nvw{grid-template-columns:1fr;}}
+.nvw-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);}
+.nvw-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;margin-bottom:12px;}
+.nvw-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);}
+.nvw-item:last-child{border-bottom:none;}
+.nvw-item-name{font-size:13px;}
+.nvw-item-amt{font-family:'Playfair Display',serif;font-size:15px;}
+
+/* GOAL TIERS */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+@media(max-width:540px){.tiers{grid-template-columns:1fr;}}
+.tier{border-radius:var(--r);padding:16px 18px;border:1px solid var(--border);}
+.tier-good{background:linear-gradient(135deg,#1a2a1e,#162418);border-color:#2a4030;}
+.tier-better{background:linear-gradient(135deg,#1a1f2e,#131a28);border-color:#2a3550;}
+.tier-best{background:linear-gradient(135deg,#2a1a30,#1e1228);border-color:#4a2060;}
+.tier-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+.tb-good{background:#22491e;color:#4ade80;}
+.tb-better{background:#1e3050;color:#60a5fa;}
+.tb-best{background:#3a1a4a;color:#c084fc;}
+.tier h4{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:8px;}
+.tier-row{display:flex;justify-content:space-between;font-size:12px;margin-top:5px;color:var(--muted);}
+.tier-row span:last-child{font-weight:700;color:var(--text);}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+thead th{padding:9px 14px;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;background:var(--card2);}
+tbody tr{border-bottom:1px solid var(--border);transition:background .14s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--card2);}
+tbody td{padding:10px 14px;font-size:13px;vertical-align:middle;}
+.cat-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:9px;white-space:nowrap;}
+.need-badge{background:#1a2e1a;color:#4ade80;}
+.fun-badge{background:#2e1a2a;color:#f472b6;}
+.gas-badge{background:#2a2010;color:#fbbf24;}
+.shop-badge{background:#1a1a30;color:#a78bfa;}
+.pneed-badge{background:#2a1a40;color:#c084fc;}
+.pwant-badge{background:#2e1a2a;color:#f4a7b9;}
+.sneed-badge{background:#1a1a35;color:#818cf8;}
+.swant-badge{background:#1a1a30;color:#b39ddb;}
+.cneed-badge{background:#0d2a1f;color:#34d399;}
+.cwant-badge{background:#1a2a0a;color:#a3e635;}
+.inc-badge{background:#0a2a1a;color:#34d399;}
+.cash-badge{background:#2a1a0a;color:#fb923c;}
+.review-badge{background:#2a2a2a;color:#d4cfc8;font-weight:800;}
+
+/* INCOME SECTION */
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 20px;}
+@media(max-width:600px){.inc-grid{grid-template-columns:1fr;}}
+.inc-panel{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.inc-panel h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px;}
+.inc-slots{display:flex;flex-direction:column;gap:7px;}
+.inc-slot{display:flex;gap:7px;align-items:center;}
+.inc-input{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--text);flex:1;min-width:0;}
+.inc-input:focus{outline:none;border-color:var(--mint);}
+.inc-num{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--text);width:90px;text-align:right;}
+.inc-num:focus{outline:none;border-color:var(--mint);}
+.inc-total{display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid var(--border);margin-top:8px;font-weight:700;}
+
+/* SPENDING INPUT */
+.add-spend-row{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.sinput{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text);}
+.sinput:focus{outline:none;border-color:var(--rose);}
+.sinput-name{flex:2;min-width:120px;}
+.sinput-amt{width:90px;text-align:right;}
+.sinput-cat{min-width:120px;}
+.sinput-cash{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.sinput-cash input{width:16px;height:16px;accent-color:var(--gold);}
+.date-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.dbtn{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;transition:all .15s;}
+.dbtn:hover{border-color:var(--rose);color:var(--rose);}
+.dbtn.sel{background:var(--rose);color:#fff;border-color:var(--rose);}
+.sinput-date{width:136px;}
+
+/* PASTE AREA */
+.paste-area{width:100%;background:var(--card2);border:1px dashed var(--border);border-radius:10px;padding:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--muted);resize:vertical;min-height:80px;}
+.paste-area:focus{outline:none;border-color:var(--sky);color:var(--text);}
+
+/* P&L */
+.pl-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.pl-row:last-child{border-bottom:none;}
+.pl-label{font-size:13px;font-weight:500;}
+.pl-val{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+.pl-net-wrap{border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.pl-net-profit{background:linear-gradient(135deg,#0d2a1a,#0a2015);}
+.pl-net-loss{background:linear-gradient(135deg,#2a0d10,#200a0d);}
+
+/* HISTORY BAR CHART */
+.bar-chart{padding:20px 22px;display:flex;flex-direction:column;gap:10px;}
+.hbar-row{display:flex;align-items:center;gap:10px;}
+.hbar-label{width:70px;font-size:12px;color:var(--muted);text-align:right;flex-shrink:0;}
+.hbar-outer{flex:1;background:var(--soft);border-radius:6px;height:24px;overflow:hidden;position:relative;}
+.hbar-income{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--mint),#1a9e72);display:flex;align-items:center;padding:0 8px;}
+.hbar-spend{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--rose),#cc3355);display:flex;align-items:center;padding:0 8px;position:absolute;top:0;left:0;}
+.hbar-val{font-size:11px;font-weight:700;color:#fff;white-space:nowrap;}
+.hbar-meta{width:120px;font-size:11px;text-align:right;flex-shrink:0;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;padding:16px;}
+.overlay.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;width:100%;max-width:460px;box-shadow:0 8px 40px rgba(0,0,0,.6);max-height:90vh;overflow-y:auto;}
+.modal h2{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:16px;}
+.form-row{margin-bottom:12px;}
+.form-row label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:5px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;background:var(--card2);color:var(--text);}
+.form-row input:focus,.form-row select:focus{outline:none;border-color:var(--rose);}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
+.notice{background:#1a2e1a;border:1px solid #2a4a2a;border-radius:10px;padding:10px 14px;font-size:12px;color:#4ade80;margin-bottom:18px;display:none;}
+
+@media(max-width:640px){
+  .hdr{padding:16px 14px;}
+  .wrap{padding:16px 10px 48px;}
+  thead th:nth-child(4),tbody td:nth-child(4),
+  thead th:nth-child(5),tbody td:nth-child(5){display:none;}
+}
+
+/* ── PIN SCREEN ── */
+#pin-screen {
+  position:fixed;inset:0;z-index:9999;
+  background:#0a0f0a;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:24px;
+}
+#pin-screen .pin-logo { font-size:48px; }
+#pin-screen .pin-title { font-family:'Georgia',serif;font-size:22px;color:#e8f0e8;font-weight:300;letter-spacing:.04em; }
+#pin-screen .pin-sub { font-size:13px;color:#5a7a5a;letter-spacing:.08em;text-transform:uppercase; }
+#pin-screen .pin-dots {
+  display:flex;gap:10px;margin:8px 0;
+}
+#pin-screen .pin-dot {
+  width:13px;height:13px;border-radius:50%;
+  border:2px solid #3a6a3a;background:transparent;
+  transition:background .15s;
+}
+#pin-screen .pin-dot.filled { background:#4ade80;border-color:#4ade80; }
+#pin-screen .pin-input {
+  position:absolute;opacity:0;pointer-events:none;
+}
+#pin-screen .pin-keypad {
+  display:grid;grid-template-columns:repeat(3,72px);gap:10px;
+}
+#pin-screen .pin-key {
+  height:56px;border-radius:12px;border:1px solid #1e3a1e;
+  background:#0f1f0f;color:#e8f0e8;font-size:20px;font-weight:600;
+  cursor:pointer;transition:background .12s,transform .08s;
+  display:flex;align-items:center;justify-content:center;
+}
+#pin-screen .pin-key:active { background:#1a3a1a;transform:scale(.94); }
+#pin-screen .pin-key.del { font-size:16px;color:#5a7a5a; }
+#pin-screen .pin-error {
+  color:#f87171;font-size:13px;letter-spacing:.04em;
+  min-height:18px;transition:opacity .2s;
+}
+#pin-screen.hidden { display:none; }
+</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<!-- PIN SCREEN -->
+<div id="pin-screen">
+  <div class="pin-logo">💵</div>
+  <div class="pin-title">No Broke Vibes</div>
+  <div class="pin-sub">Enter your PIN to continue</div>
+  <div class="pin-dots" id="pinDots"></div>
+  <div class="pin-error" id="pinError"></div>
+  <div class="pin-keypad" id="pinKeypad"></div>
+</div>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-avatar">💵</div>
+    <div>
+      <div class="hdr-title">No Broke Vibes</div>
+      <div class="hdr-sub">Know where every dollar goes</div>
+    </div>
+  </div>
+  <div class="hdr-btns">
+    <button class="btn btn-outline" onclick="exportData()">⬇ Local Backup</button>
+    <button class="btn btn-outline" id="gdrive-btn" onclick="gdriveAction()" style="display:flex;align-items:center;gap:6px;">
+      <svg width="14" height="14" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+      <span id="gdrive-label">Save to Drive</span>
+    </button>
+    
+    <button class="btn btn-rose" onclick="openAddSpend()">+ Add Spending</button>
+  </div>
+</div>
+
+<div class="mbar" id="mbar"></div>
+
+<div class="chk-strip">
+  <div class="chk-strip-inner">
+    <div style="padding:11px 0 4px;display:flex;align-items:center;gap:10px;">
+      <span>📋</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);">How to use this</div>
+        <div style="font-size:11px;color:var(--muted);">Daily · Weekly · Monthly steps to stay on top of your money</div>
+      </div>
+    </div>
+    <div style="padding:0 0 14px;">
+      <div class="chk-cols">
+
+        <div class="chk-col chk-daily">
+          <h4>📅 Daily — takes 2 min</h4>
+          <ul>
+            <li><span class="chk-icon">📅</span><div><em style="color:var(--muted)">Make sure you're on the right month tab before logging anything!</em></div></li>
+            <li><span class="chk-icon">💵</span><div><strong style="color:var(--rose)">[Income tab]</strong> Log cash and checks <strong>the same day you receive them</strong> — tips from Big Jud's, hourly pay from White Pine, a check, a gift, anything.</div></li>
+            <li><span class="chk-icon">⛽</span><div><strong style="color:var(--rose)">[Spending tab]</strong> Add any <strong>gas fill-ups</strong> — choose ⛽ Gas as the category.</div></li>
+            <li><span class="chk-icon">🥤</span><div><strong style="color:var(--rose)">[Spending tab]</strong> Add any <strong>food, drinks, or shopping</strong> you paid cash for — your bank won't show these.</div></li>
+          </ul>
+        </div>
+
+        <div class="chk-col chk-weekly">
+          <h4>📆 Weekly</h4>
+          <ul>
+            <li><span class="chk-icon">⛽</span><div><strong style="color:var(--gold)">[Gas Planner tab — Sunday]</strong> You have your schedule for the week by Sunday — add each shift you're scheduled for (Big Jud's, White Pine) so your required gas is tracked. Check the gas price using the links at the top.</div></li>
+            <li><span class="chk-icon">⛽</span><div><strong style="color:var(--gold)">[Gas Planner tab — Saturday]</strong> Before the week closes, add any unscheduled shifts you ended up working that didn't make it onto Sunday's list so nothing gets missed.</div></li>
+            <li><span class="chk-icon">💳</span><div><strong style="color:var(--gold)">[Spending tab → 📋 Sort &amp; Categorize]</strong> Copy all transactions from <strong>Sunday through Saturday</strong> out of your bank app, paste them in, categorize each charge, and tap <strong>+ Add</strong></div></li>
+            <li><span class="chk-icon">🏦</span><div><strong style="color:var(--gold)">[Bank app → Spending tab — if the 15th falls this week]</strong> Transfer NCSA, Car Insurance, and Phone Bill to the shared account with Mom, then tap each bill button in <strong>Spending tab → Monthly Bills</strong> to log them.</div></li>
+            <li><span class="chk-icon">📊</span><div><strong style="color:var(--gold)">[Spending tab — top]</strong> Check the savings tracker — are you on track for Good, Better, or Best?</div></li>
+          </ul>
+        </div>
+
+        <div class="chk-col chk-monthly">
+          <h4>🗓 Monthly</h4>
+          <ul>
+            <li><span class="chk-icon">🎯</span><div><strong style="color:var(--mint)">[Overview tab]</strong> How did the month feel overall? Would you call it Good, Better, or Best? What would you tweak next time around?</div></li>
+            <li><span class="chk-icon">🔍</span><div><strong style="color:var(--mint)">[🔍 Month-End Check tab]</strong> On the 1st, paste your full bank statement and tap <strong>Run Check</strong>. Catch anything missed and get your grade before moving on to the next month.</div></li>
+            <li><span class="chk-icon">🏦</span><div><strong style="color:var(--mint)">[Bank app]</strong> Transfer whatever is left in checking to your savings account — that's your real keep.</div></li>
+            <li><span class="chk-icon">➕</span><div><strong style="color:var(--mint)">[Month bar ↑]</strong> Once the check is done, tap <strong>+</strong> to create next month and get started.</div></li>
+            <li><span class="chk-icon">💾</span><div><strong style="color:var(--mint)">[Top of page]</strong> Hit <strong>⬇ Backup</strong> and save to Google Drive — name it something like <strong>Budget_2026_03</strong> so you can always find it.</div></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <div class="notice" id="saveNotice">✓ Saved automatically</div>
+
+  <div class="vtabs">
+    <button class="vtab on" id="overviewTabBtn" onclick="setView('overview',this)">Overview</button>
+    <button class="vtab" onclick="setView('income',this)">💰 Income</button>
+    <button class="vtab" onclick="setView('spending',this)">💳 Spending</button>
+    <button class="vtab" onclick="setView('gas',this)">⛽ Gas Planner</button>
+    <button class="vtab" onclick="setView('history',this)">📊 YTD</button>
+    <button class="vtab" id="reconcileTab" onclick="setView('reconcile',this)">🔍 Month-End Check</button>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  <div id="view-overview">
+    <div id="tierBanner" style="display:none;border-radius:10px;padding:13px 16px;font-size:13px;margin-bottom:10px;"></div>
+    <div id="tierTracker" style="display:none;border-radius:10px;padding:13px 16px;font-size:13px;margin-bottom:10px;border:1px solid var(--border);background:var(--card2);"></div>
+    <div id="transferAlert" style="display:none;background:rgba(90,140,255,.1);border:1px solid #4a7fc1;border-radius:10px;padding:11px 16px;font-size:12px;color:#7aaee8;margin-bottom:10px;"></div>
+    <div id="reviewAlert" style="display:none;background:rgba(249,115,22,.12);border:1px solid #f97316;border-radius:10px;padding:11px 16px;font-size:12px;color:#f97316;margin-bottom:14px;"></div>
+    <div class="sc-row" id="ovCards"></div>
+
+    <div class="nvw">
+      <div class="nvw-card">
+        <div class="nvw-title" style="color:var(--mint)">✅ Needs &amp; Monthly Bills</div>
+        <div id="needsList"></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid var(--border);margin-top:6px;font-weight:700;">
+          <span style="font-size:13px">Total Needs</span>
+          <span id="needsTotal" style="font-family:'Playfair Display',serif;font-size:16px;color:var(--rose)"></span>
+        </div>
+      </div>
+      <div class="nvw-card">
+        <div class="nvw-title" style="color:var(--rose)">🎉 Wants — Fun Spending</div>
+        <div id="wantsList"></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid var(--border);margin-top:6px;font-weight:700;">
+          <span style="font-size:13px">Total Wants</span>
+          <span id="wantsTotal" style="font-family:'Playfair Display',serif;font-size:16px;color:var(--rose)"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>Where Your Money Goes</h3><span class="sec-sub">This month's spending by category</span></div>
+      <div class="chart-wrap">
+        <svg class="pie-svg" width="180" height="180" viewBox="0 0 180 180" id="pieChart"></svg>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>📈 Profit &amp; Loss This Month</h3></div>
+      <div style="padding:16px 20px;" id="plPanel"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>🏪 Top Merchants This Month</h3><span class="sec-sub">Your biggest spending spots — sorted by total</span></div>
+      <div style="padding:14px 20px;" id="merchantSummary"></div>
+    </div>
+  </div>
+
+  <!-- ── INCOME ── -->
+  <div id="view-income" style="display:none">
+    <div style="background:rgba(61,214,163,.08);border:1px solid rgba(61,214,163,.25);border-radius:10px;padding:12px 16px;margin:14px 20px 0;font-size:13px;line-height:1.6;">
+      💡 <strong style="color:var(--mint)">All income must be logged manually here.</strong>
+      <span style="color:var(--muted)"> Log cash tips the day you get them — don't wait. Checks get logged when you receive them. Bank deposits are <strong style="color:var(--gold)">not</strong> the same as income — if you deposit cash you already counted, it's not new money.</span>
+      <div style="margin-top:8px;">
+        <span style="color:var(--muted);font-size:12px;">Need to add a bank charge instead? </span>
+        <button onclick="setView('spending')" style="background:none;border:none;color:var(--sky);font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;font-family:sans-serif;">Go to Spending tab →</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-head">
+        <h3>💰 Income This Month</h3>
+        <span class="sec-sub">Add every source — checks, cash tips, Venmo, everything</span>
+      </div>
+      <div class="inc-grid">
+        <div class="inc-panel">
+          <h4>💼 Big Jud's <span style='font-size:10px;color:var(--muted);font-weight:400'>tips per shift + check</span></h4>
+          <div class="inc-slots" id="incBigJuds"></div>
+          <div class="inc-total"><span>Subtotal</span><span id="totBigJuds" style="color:var(--mint)">$0.00</span></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%" onclick="addSlot('bigJuds')">+ Add Entry</button>
+        </div>
+        <div class="inc-panel">
+          <h4>🌿 White Pine Spa <span style='font-size:10px;color:var(--muted);font-weight:400'>hourly pay in cash</span></h4>
+          <div class="inc-slots" id="incWhitePine"></div>
+          <div class="inc-total"><span>Subtotal</span><span id="totWhitePine" style="color:var(--mint)">$0.00</span></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%" onclick="addSlot('whitePine')">+ Add Entry</button>
+        </div>
+        <div class="inc-panel">
+          <h4>🏦 Bank Deposits / Checks</h4>
+          <div class="inc-slots" id="incDeposits"></div>
+          <div class="inc-total"><span>Subtotal</span><span id="totDeposits" style="color:var(--mint)">$0.00</span></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%" onclick="addSlot('deposits')">+ Add Entry</button>
+        </div>
+        <div class="inc-panel">
+          <h4>💵 Other Cash & Transfers <span style='font-size:10px;color:var(--muted);font-weight:400'>babysitting, gifts, odd jobs, Venmo</span></h4>
+          <div class="inc-slots" id="incOther"></div>
+          <div class="inc-total"><span>Subtotal</span><span id="totOther" style="color:var(--mint)">$0.00</span></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%" onclick="addSlot('other')">+ Add Entry</button>
+        </div>
+        <div class="inc-panel">
+          <h4>🏦 Bank Interest <span style='font-size:10px;color:var(--muted);font-weight:400'>interest earned on your account</span></h4>
+          <div class="inc-slots" id="incInterest"></div>
+          <div class="inc-total"><span>Subtotal</span><span id="totInterest" style="color:var(--mint)">$0.00</span></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;width:100%" onclick="addSlot('interest')">+ Add Entry</button>
+        </div>
+
+      </div>
+      <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:700;font-size:15px">Total Income This Month</span>
+        <span id="incGrandTotal" style="font-family:'Playfair Display',serif;font-size:26px;color:var(--mint)">$0.00</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── SPENDING ── -->
+  <div id="view-spending" style="display:none">
+
+    <!-- Savings tracker inline -->
+    <div id="spendingTierTracker" style="display:none;border-radius:10px;padding:13px 16px;font-size:13px;margin-bottom:10px;border:1px solid var(--border);background:var(--card2);"></div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h3>Add Spending</h3>
+        <span class="sec-sub">Add purchases manually — especially cash ones your bank won't show</span>
+      </div>
+      <!-- Monthly Needs Quick-Log -->
+      <div style="padding:12px 20px 0;" id="needsQuickLog">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:8px;">💳 Monthly Bills — tap to log as a transfer</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="needsQuickBtns"></div>
+      </div>
+      <div class="add-spend-row">
+        <input class="sinput sinput-name" id="spMerchant" placeholder="Merchant / Store name *" type="text" oninput="checkSpendDupe()">
+        <input class="sinput sinput-name" id="spName" placeholder="Description (optional)" type="text">
+        <input class="sinput sinput-amt" id="spAmt" placeholder="$0.00" type="number" step="0.01" oninput="checkSpendDupe()">
+        <select class="sinput sinput-cat" id="spCat" onchange="toggleCarMaintNote()">
+          <option value="gas">⛽ Gas</option>
+          <option value="food_fun">🥤 Food / Drinks</option>
+          <option value="shopping_need">🛍 Shopping — Necessary</option>
+          <option value="shopping_want">🛍 Shopping — Unnecessary</option>
+          <option value="shopping">🛍 Shopping (unspecified)</option>
+          <option value="personal_need">💅 Personal — Necessary</option>
+          <option value="personal_want">💅 Personal — Unnecessary</option>
+          <option value="personal">💅 Personal (unspecified)</option>
+          <option value="clothing_need">👗 Clothing — Necessary</option>
+          <option value="clothing_want">👗 Clothing — Unnecessary</option>
+          <option value="bill_ncsa">🏠 NCSA Transfer</option>
+          <option value="bill_ins">🚗 Insurance Transfer</option>
+          <option value="bill_phone">📱 Phone Transfer</option>
+          <option value="car_maint">🔧 Car Maintenance</option>
+          <option value="car_tires">🛞 Car Tires</option>
+          <option value="groceries_spend">🛒 Groceries</option>
+          <option value="rent">🏠 Rent</option>
+          <option value="review">❓ Needs Review</option>
+          <option value="other">📌 Other</option>
+        </select>
+        <div id="carMaintNoteRow" style="display:none;width:100%;"><input class="sinput" id="spCarNote" placeholder="Detail required: oil change, wiper blades, air freshener…" type="text" style="width:100%;border-color:#f59e0b;"></div>        <label class="sinput-cash"><input type="checkbox" id="spCash"> Cash purchase</label>
+        <div class="date-row">
+          <button class="dbtn sel" id="dBtnToday" onclick="setSpDate('today',this)">Today</button>
+          <button class="dbtn" id="dBtnYest" onclick="setSpDate('yesterday',this)">Yesterday</button>
+          <input class="sinput sinput-date" type="date" id="spDate" onchange="setSpDate('manual',this)">
+        </div>
+        <button class="btn btn-rose" onclick="addSpend()">Add</button>
+        <div id="spendDupeWarn" style="display:none;width:100%;font-size:11px;color:var(--gold);padding:4px 2px;background:rgba(251,191,36,.08);border-radius:6px;padding:5px 10px;margin-top:4px;">⚠️ <strong>Possible duplicate:</strong> a similar charge may already be logged — check the list below before adding.</div>
+      </div>
+      <div style="padding:8px 20px 4px;font-size:12px;color:var(--muted)">
+        📌 <strong>Tip:</strong> Add cash purchases from Big Jud's tips or White Pine here so you can see exactly where it all goes.
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h3>All Spending This Month</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm on-filt" onclick="filtSpend('all',this)">All</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('needs',this)">Needs</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('wants',this)">Wants</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('cash',this)">Cash Only</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('gas',this)">⛽ Gas</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('food_fun',this)">🥤 Food</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('shopping',this)">🛍 Shopping</button>
+          <button class="btn btn-outline btn-sm" onclick="filtSpend('review',this)" id="reviewFiltBtn">❓ Needs Review</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr>
+          <th>Date</th><th>Merchant</th><th>Description</th><th>Category</th><th>Amount</th><th>Type</th><th style="width:50px"></th>
+        </tr></thead>
+        <tbody id="spendBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Paste bank transactions -->
+    <div class="sec" style="margin-top:18px;">
+      <div class="sec-head"><h3>📋 Paste Bank Transactions</h3><span class="sec-sub">Paste directly from your bank — we'll read the merchant, amount, and guess the category</span></div>
+      <div style="padding:14px 20px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6;">
+          💡 Copy your transaction list from your bank app and paste it below. We'll pull out each charge, label it with the merchant name, and guess the category — just review and tap <strong style="color:var(--mint)">+ Add</strong>. <strong style="color:var(--gold)">Don't add transfers in or deposits here</strong> — log income in the Income tab.
+        </div>
+        <textarea class="paste-area" id="pasteArea" placeholder="Paste your bank transactions here — select all the text from your bank app and paste it. Works best with Idaho Central or similar statement copy."></textarea>
+        <button class="btn btn-sky" style="background:var(--sky);color:#0f0f14;margin-top:10px;font-weight:700;" onclick="parsePaste()">📂 Sort & Categorize</button>
+        <div id="parsedResults" style="margin-top:14px;font-size:13px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GOALS ── -->
+  <div id="view-gas" style="display:none">
+
+
+      <div class="sec" style="margin-bottom:14px;">
+        <div class="sec-head">
+          <h3>💼 Work Shifts</h3>
+          <span class="sec-sub">Each shift opens a quick confirm — gas price is checked every time</span>
+        </div>
+        <div style="padding:14px 20px;display:flex;flex-direction:column;gap:10px;">
+
+          <div style="background:var(--card2);border-radius:10px;padding:12px 14px;border:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--rose);margin-bottom:6px;">💼 Big Jud's</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">434 Highland St → 921 US-20 Ste 102 · <strong style="color:var(--text)">1.77 mi each way · 3.54 mi RT</strong></div>
+            <div id="bigJudsTrips" style="display:flex;flex-direction:column;gap:7px;"></div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="addWorkTrip('bigJuds')">+ Add Big Jud's Shift</button>
+          </div>
+
+          <div style="background:var(--card2);border-radius:10px;padding:12px 14px;border:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--mint);margin-bottom:6px;">🌿 White Pine Spa</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">434 Highland St → 604 Main St · <strong style="color:var(--text)">0.6 mi each way · 1.2 mi RT</strong></div>
+            <div id="whitePineTrips" style="display:flex;flex-direction:column;gap:7px;"></div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="addWorkTrip('whitePine')">+ Add White Pine Shift</button>
+          </div>
+
+          <div style="background:var(--card2);border-radius:10px;padding:12px 14px;border:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--sky);margin-bottom:6px;">⛪ Church</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">434 Highland St → Church · <strong style="color:var(--text)">1.25 mi each way · 2.5 mi RT</strong></div>
+            <div id="churchTrips" style="display:flex;flex-direction:column;gap:7px;"></div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="addWorkTrip('church')">+ Add Church Trip</button>
+          </div>
+
+          <div id="workTripSummary" style="background:rgba(61,214,163,.07);border:1px solid rgba(61,214,163,.2);border-radius:10px;padding:11px 14px;font-size:13px;display:none;">
+            <div style="font-weight:700;color:var(--mint);margin-bottom:4px;">✅ Work gas logged so far this month:</div>
+            <div id="workTripTotal" style="font-family:'Playfair Display',serif;font-size:20px;color:var(--mint);"></div>
+            <div id="workTripMiles" style="font-size:11px;color:var(--muted);margin-top:2px;"></div>
+          </div>
+        </div>
+      </div>
+
+    <!-- Month gas summary -->
+    <div class="sec">
+      <div class="sec-head"><h3>📊 Gas Summary This Month</h3></div>
+      <div style="padding:16px 20px;" id="gasMonthlySummary"></div>
+    </div>
+  </div>
+
+
+
+
+  <!-- ── HISTORY ── -->
+  <!-- ── MONTH-END RECONCILE ── -->
+  <div id="view-reconcile" style="display:none">
+    <div class="sec">
+      <div class="sec-head">
+        <h3>🔍 Month-End Reconciliation</h3>
+        <span class="sec-sub">Run this on the 1st — paste last month's full bank statement to catch anything missed</span>
+      </div>
+      <div style="padding:14px 20px;">
+        <div style="background:rgba(61,214,163,.07);border:1px solid rgba(61,214,163,.2);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.8;margin-bottom:14px;">
+          <strong style="color:var(--mint);">How it works:</strong>
+          <ol style="margin:6px 0 0 18px;padding:0;color:var(--muted);font-size:12px;line-height:1.9;">
+            <li>In your bank app, go to the <strong style="color:var(--text)">previous month</strong> and select all transactions.</li>
+            <li>Copy and paste them into the box below.</li>
+            <li>Choose which month you're checking, then tap <strong style="color:var(--mint)">Run Check</strong>.</li>
+            <li>Review any <span style="color:var(--rose)">unmatched charges</span> — these weren't logged in your budget yet.</li>
+            <li>Add any missing ones so your records are complete.</li>
+          </ol>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+          <label style="font-size:12px;color:var(--muted);font-weight:700;">Checking month:</label>
+          <select id="reconcileMonth" style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--text);font-family:sans-serif;"></select>
+        </div>
+        <textarea class="paste-area" id="reconcileArea" placeholder="Paste your full bank statement for the month here…"></textarea>
+        <button class="btn" style="background:var(--mint);color:#0f0f14;font-weight:700;margin-top:10px;" onclick="runReconcile()">🔍 Run Check</button>
+        <div id="reconcileResults" style="margin-top:18px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-history" style="display:none">
+
+    <!-- Month Management -->
+    <div class="sec" style="margin-bottom:14px;">
+      <div class="sec-head"><h3>📅 Manage Months</h3><span class="sec-sub">Delete a month if you created it by mistake — this cannot be undone</span></div>
+      <div style="padding:12px 20px;" id="monthManageList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>📊 Month-by-Month Overview</h3></div>
+      <div class="bar-chart" id="histBars"></div>
+    </div>
+    <div class="sec" style="margin-top:18px;">
+      <div class="sec-head"><h3>Spending by Category — All Months</h3></div>
+      <div style="overflow-x:auto;"><table class="hist-table" id="histTable"></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SPENDING MODAL -->
+<div class="overlay" id="spendModal">
+  <div class="modal">
+    <h2 id="spendModalTitle">Add Purchase</h2>
+    <div class="form-row"><label>Description</label><input type="text" id="mSpName" placeholder="e.g. Crumbl cookies, gas at Chevron…"></div>
+    <div class="form-row"><label>Amount ($)</label><input type="number" id="mSpAmt" step="0.01" placeholder="0.00"></div>
+    <div class="form-row"><label>Date</label><input type="date" id="mSpDate"></div>
+    <div class="form-row"><label>Category</label>
+      <select id="mSpCat">
+        <option value="gas">⛽ Gas</option>
+        <option value="food_fun">🥤 Food / Drinks / Treats</option>
+        <option value="shopping_need">🛍 Shopping — Necessary</option>
+        <option value="shopping_want">🛍 Shopping — Unnecessary</option>
+        <option value="shopping">🛍 Shopping (unspecified)</option>
+        <option value="personal_need">💅 Personal — Necessary</option>
+        <option value="personal_want">💅 Personal — Unnecessary</option>
+        <option value="personal">💅 Personal (unspecified)</option>
+        <option value="clothing_need">👗 Clothing — Necessary</option>
+        <option value="clothing_want">👗 Clothing — Unnecessary</option>
+        <option value="review">❓ Needs Review</option>
+        <option value="other">📌 Other</option>
+      </select>
+    </div>
+    <div class="form-row" style="display:flex;align-items:center;gap:10px;">
+      <input type="checkbox" id="mSpCash" style="width:16px;height:16px;accent-color:var(--gold)">
+      <label style="font-size:13px;text-transform:none;letter-spacing:0;color:var(--text)">This was a cash purchase (not in bank)</label>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeSpendModal()">Cancel</button>
+      <button class="btn btn-rose" onclick="saveSpend()">Save</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- GAS TRIP MODAL -->
+<div class="overlay" id="gasTripModal">
+  <div class="modal">
+    <h2 id="gasTripModalTitle">Log Gas Trip</h2>
+
+    <!-- Embedded gas price check -->
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);margin-bottom:8px;">⛽ Confirm Today's Gas Price</div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:6px;">Check current prices, then enter below:</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <a href="https://www.iexitapp.com/gasprices/Idaho/11/Ashton/7013/Unleaded/3" target="_blank"
+           style="font-size:11px;font-weight:700;padding:5px 10px;border-radius:16px;border:1px solid var(--gold);background:rgba(245,200,66,.1);color:var(--gold);text-decoration:none;">
+          📍 Ashton prices ↗
+        </a>
+        <a href="https://www.iexitapp.com/guide/Idaho/11/Rexburg/7180" target="_blank"
+           style="font-size:11px;font-weight:700;padding:5px 10px;border-radius:16px;border:1px solid var(--border);background:transparent;color:var(--muted);text-decoration:none;">
+          📍 Rexburg prices ↗
+        </a>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:13px;color:var(--muted);">$ per gallon:</span>
+        <input id="gtGasPriceInput" type="number" step="0.01" min="2" max="8"
+          style="width:80px;background:var(--card);border:2px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:17px;font-weight:700;color:var(--gold);font-family:sans-serif;text-align:right;"
+          oninput="onModalGasPriceChange(this.value)">
+        <span style="font-size:12px;color:var(--muted);">/gal</span>
+      </div>
+    </div>
+
+    <!-- Trip summary -->
+    <div style="background:var(--card2);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:1.7;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="color:var(--muted)">Destination</span>
+        <span id="gtDest" style="font-weight:700;color:var(--text)"></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="color:var(--muted)">Round-trip miles</span>
+        <span id="gtMiles" style="font-weight:700;color:var(--text)"></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">
+        <span style="color:var(--muted)">Estimated cost</span>
+        <span id="gtCost" style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--mint)"></span>
+      </div>
+    </div>
+
+    <div class="form-row"><label>Date</label><input type="date" id="gtDate"></div>
+    <div class="form-row"><label>Description</label><input type="text" id="gtName" placeholder="e.g. Big Jud's shift, drive to Rexburg…"></div>
+    <div style="margin-bottom:14px;padding:10px 12px;border-radius:8px;font-size:12px;" id="gtTypeNote"></div>
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeGasTripModal()">Cancel</button>
+      <button class="btn" id="gtConfirmBtn" onclick="confirmGasTrip()" style="background:var(--mint);color:#0f0f14;font-weight:700;">✓ Log This Trip</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MONTH MODAL -->
+<div class="overlay" id="monthModal">
+  <div class="modal">
+    <h2>Add New Month</h2>
+    <div class="form-row"><label>Month Name</label><input type="text" id="mName" placeholder="e.g. Apr 2026"></div>
+    <div class="form-row"><label>Copy income slots from</label>
+      <select id="mCopyFrom"><option value="">— Start fresh —</option></select>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeMonthModal()">Cancel</button>
+      <button class="btn btn-rose" onclick="addMonth()">Create</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const STORE = 'kenzie_budget_v35';
+const CAT_COLORS = {
+  gas:'#3dd6a3', food_fun:'#ff6b8a', shopping:'#b39ddb',
+  personal:'#f4a7b9', groceries:'#3dd6a3', ncsa:'#4a7fc1', review:'#d4cfc8',
+  personal_need:'#c084fc', personal_want:'#f4a7b9',
+  shopping_need:'#818cf8', shopping_want:'#b39ddb',
+  clothing_need:'#34d399', clothing_want:'#a3e635',
+  insurance:'#fb923c', phone:'#60a5fa', other:'#94a3b8',
+  bill_ncsa:'#4a7fc1', bill_ins:'#fb923c', bill_phone:'#60a5fa',
+  car_maint:'#f59e0b', car_tires:'#d97706', groceries_spend:'#34d399', rent:'#a78bfa'
+};
+const CAT_LABELS = {
+  gas:'⛽ Gas', food_fun:'🥤 Food & Drinks', shopping:'🛍 Shopping',
+  personal:'💅 Personal Care', groceries:'🛒 Groceries', ncsa:'🏠 NCSA', review:'❓ Needs Review',
+  personal_need:'💅 Personal — Necessary', personal_want:'💅 Personal — Unnecessary',
+  shopping_need:'🛍 Shopping — Necessary', shopping_want:'🛍 Shopping — Unnecessary',
+  clothing_need:'👗 Clothing — Necessary', clothing_want:'👗 Clothing — Unnecessary',
+  insurance:'🚗 Car Insurance', phone:'📱 Phone', other:'📌 Other',
+  bill_ncsa:'🏠 NCSA Transfer', bill_ins:'🚗 Insurance Transfer', bill_phone:'📱 Phone Transfer',
+  car_maint:'🔧 Car Maintenance', car_tires:'🛞 Car Tires', groceries_spend:'🛒 Groceries', rent:'🏠 Rent'
+};
+const NEEDS_CATS = ['ncsa','insurance','phone','gas','bill_ncsa','bill_ins','bill_phone'];
+const WANTS_CATS = ['food_fun','shopping','personal','groceries','other','review','groceries_spend','car_maint','car_tires','rent','personal_need','personal_want','shopping_need','shopping_want','clothing_need','clothing_want'];
+
+// Fixed monthly obligations
+const OBLIGATIONS = [
+  {name:'NCSA Payment',   amt:200.00, cat:'ncsa',      note:'Transfers to bills account every month'},
+  {name:'Car Insurance (half)', amt:53.62, cat:'insurance', note:'Transfers to bills account'},
+  {name:'Phone Bill (half)',    amt:18.17, cat:'phone',     note:'Transfers to bills account'},
+  {name:'Gas',            amt:null,  cat:'gas',       note:'Variable — avg ~$100-150/mo from your history'},
+];
+
+function emptyMonth() {
+  // Generate date-aware slot labels for the month
+  const bjLabels = ['Big Juds check','Tips — ','Tips — ','Tips — ','Tips — ','Tips — ','Tips — ',''];
+  const wpLabels = ['Hourly pay — ','Hourly pay — ','Hourly pay — ','Hourly pay — ','','','',''];
+  return {
+    income: {
+      bigJuds:   Array.from({length:8}, (_,i) => ({id:'bj'+Date.now()+i, label:bjLabels[i]||'', amt:0})),
+      whitePine: Array.from({length:8}, (_,i) => ({id:'wp'+Date.now()+i, label:wpLabels[i]||'', amt:0})),
+      deposits:  Array.from({length:6}, (_,i) => ({id:'dp'+Date.now()+i, label:'', amt:0})),
+      other:     Array.from({length:4}, (_,i) => ({id:'ot'+Date.now()+i, label:'', amt:0})),
+      interest:  Array.from({length:2}, (_,i) => ({id:'int'+Date.now()+i, label:'', amt:0})),
+    },
+    spending: [],
+    goals: {
+      ncsa: 200.00,
+      insurance: 53.62,
+      phone: 18.17,
+      savingsGoalTier: '',      // 'good','better','best'
+      savingsGoalAmt: 0,
+    },
+  };
+}
+
+function loadDB() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORE));
+    if (stored) return stored;
+  } catch(e) {}
+  return {"currentMonth": "Mar 2026", "nextId": 1030, "months": {"Jan 2026": {"income": {"bigJuds": [{"id": "bj1", "label": "Big Juds check", "amt": 300}, {"id": "bj2", "label": "Tips \u2014 Mon Jan 6", "amt": 0}, {"id": "bj3", "label": "Tips \u2014 Wed Jan 8", "amt": 0}, {"id": "bj4", "label": "Tips \u2014 Fri Jan 10", "amt": 0}, {"id": "bj5", "label": "Tips \u2014 Sat Jan 11", "amt": 0}, {"id": "bj6", "label": "", "amt": 0}, {"id": "bj7", "label": "", "amt": 0}, {"id": "bj8", "label": "", "amt": 0}], "whitePine": [{"id": "wp1", "label": "Hourly pay \u2014 Tue Jan 7", "amt": 0}, {"id": "wp2", "label": "Hourly pay \u2014 Tue Jan 14", "amt": 0}, {"id": "wp3", "label": "Hourly pay \u2014 Tue Jan 21", "amt": 0}, {"id": "wp4", "label": "Hourly pay \u2014 Tue Jan 28", "amt": 0}, {"id": "wp5", "label": "", "amt": 0}, {"id": "wp6", "label": "", "amt": 0}, {"id": "wp7", "label": "", "amt": 0}, {"id": "wp8", "label": "", "amt": 0}], "deposits": [{"id": "dp1", "label": "Regular deposit", "amt": 100}, {"id": "dp2", "label": "Regular deposit", "amt": 42.24}, {"id": "dp3", "label": "Regular deposit", "amt": 22.41}, {"id": "dp4", "label": "", "amt": 0}, {"id": "dp5", "label": "", "amt": 0}, {"id": "dp6", "label": "", "amt": 0}], "other": [{"id": "ot1", "label": "Gas money (Venmo)", "amt": 25}, {"id": "ot2", "label": "Mom reimbursements", "amt": 17.24}, {"id": "ot3", "label": "", "amt": 0}, {"id": "ot4", "label": "", "amt": 0}]}, "spending": [{"id": 2001, "date": "2026-01-02", "name": "Dairy Queen", "cat": "food_fun", "amt": 11.32, "cash": false}, {"id": 2002, "date": "2026-01-02", "name": "McDonald's", "cat": "food_fun", "amt": 4.55, "cash": false}, {"id": 2003, "date": "2026-01-02", "name": "Walmart", "cat": "shopping", "amt": 23.2, "cash": false}, {"id": 2004, "date": "2026-01-05", "name": "Chevron", "cat": "gas", "amt": 20, "cash": false}, {"id": 2005, "date": "2026-01-05", "name": "Big Juds (eating there)", "cat": "food_fun", "amt": 14.14, "cash": false}, {"id": 2006, "date": "2026-01-05", "name": "White Pine Industries", "cat": "personal", "amt": 7.63, "cash": false}, {"id": 2007, "date": "2026-01-05", "name": "Family Dollar", "cat": "shopping", "amt": 10.71, "cash": false}, {"id": 2008, "date": "2026-01-07", "name": "Shell Oil", "cat": "gas", "amt": 2.11, "cash": false}, {"id": 2009, "date": "2026-01-07", "name": "Subway", "cat": "food_fun", "amt": 0.46, "cash": false}, {"id": 2010, "date": "2026-01-09", "name": "Shell Oil", "cat": "gas", "amt": 7.92, "cash": false}, {"id": 2011, "date": "2026-01-12", "name": "Cal Ranch", "cat": "shopping", "amt": 26.5, "cash": false}, {"id": 2012, "date": "2026-01-12", "name": "Costa Vida", "cat": "food_fun", "amt": 17.03, "cash": false}, {"id": 2013, "date": "2026-01-12", "name": "Starbucks", "cat": "food_fun", "amt": 14.42, "cash": false}, {"id": 2014, "date": "2026-01-12", "name": "Crumbl", "cat": "food_fun", "amt": 5.6, "cash": false}, {"id": 2015, "date": "2026-01-13", "name": "Chevron", "cat": "gas", "amt": 15.01, "cash": false}, {"id": 2016, "date": "2026-01-16", "name": "Starbucks", "cat": "food_fun", "amt": 7.31, "cash": false}, {"id": 2017, "date": "2026-01-20", "name": "Chevron", "cat": "gas", "amt": 20.01, "cash": false}, {"id": 2018, "date": "2026-01-20", "name": "Jamba Juice", "cat": "food_fun", "amt": 13.23, "cash": false}, {"id": 2019, "date": "2026-01-20", "name": "Costa Vida", "cat": "food_fun", "amt": 12.18, "cash": false}, {"id": 2020, "date": "2026-01-20", "name": "Starbucks", "cat": "food_fun", "amt": 10.76, "cash": false}, {"id": 2021, "date": "2026-01-20", "name": "Pretzelmaker", "cat": "food_fun", "amt": 6.84, "cash": false}, {"id": 2022, "date": "2026-01-20", "name": "Love Olive Co", "cat": "shopping", "amt": 95.93, "cash": false}, {"id": 2023, "date": "2026-01-20", "name": "Starbucks", "cat": "food_fun", "amt": 10.76, "cash": false}, {"id": 2024, "date": "2026-01-26", "name": "Chevron", "cat": "gas", "amt": 35, "cash": false}, {"id": 2025, "date": "2026-01-26", "name": "White Pine Industries", "cat": "personal", "amt": 1.91, "cash": false}, {"id": 2026, "date": "2026-01-27", "name": "Chevron", "cat": "gas", "amt": 54.26, "cash": false}, {"id": 2027, "date": "2026-01-27", "name": "Subway", "cat": "food_fun", "amt": 6.35, "cash": false}, {"id": 2028, "date": "2026-01-27", "name": "Exxon", "cat": "gas", "amt": 2.11, "cash": false}, {"id": 2029, "date": "2026-01-28", "name": "Shell Oil", "cat": "gas", "amt": 10.13, "cash": false}]}, "Feb 2026": {"income": {"bigJuds": [{"id": "bj9", "label": "Big Juds check", "amt": 0}, {"id": "bj10", "label": "Tips \u2014 Mon Feb 3", "amt": 0}, {"id": "bj11", "label": "Tips \u2014 Wed Feb 5", "amt": 0}, {"id": "bj12", "label": "Tips \u2014 Fri Feb 7", "amt": 0}, {"id": "bj13", "label": "Tips \u2014 Mon Feb 10", "amt": 0}, {"id": "bj14", "label": "Tips \u2014 Wed Feb 12", "amt": 0}, {"id": "bj15", "label": "Tips \u2014 Fri Feb 14", "amt": 0}, {"id": "bj16", "label": "", "amt": 0}], "whitePine": [{"id": "wp9", "label": "Hourly pay \u2014 Tue Feb 4", "amt": 0}, {"id": "wp10", "label": "Hourly pay \u2014 Tue Feb 11", "amt": 0}, {"id": "wp11", "label": "Hourly pay \u2014 Tue Feb 18", "amt": 0}, {"id": "wp12", "label": "Hourly pay \u2014 Tue Feb 25", "amt": 0}, {"id": "wp13", "label": "", "amt": 0}, {"id": "wp14", "label": "", "amt": 0}, {"id": "wp15", "label": "", "amt": 0}, {"id": "wp16", "label": "", "amt": 0}], "deposits": [{"id": "dp7", "label": "Regular deposit", "amt": 46.12}, {"id": "dp8", "label": "Regular deposit", "amt": 76}, {"id": "dp9", "label": "Regular deposit", "amt": 32}, {"id": "dp10", "label": "Remote deposit", "amt": 10.19}, {"id": "dp11", "label": "", "amt": 0}, {"id": "dp12", "label": "", "amt": 0}], "other": [{"id": "ot5", "label": "K SSA reimb food", "amt": 14.63}, {"id": "ot6", "label": "Reimb from mom", "amt": 10.54}, {"id": "ot7", "label": "", "amt": 0}, {"id": "ot8", "label": "", "amt": 0}]}, "spending": [{"id": 3001, "date": "2026-02-02", "name": "NCSA Payment", "cat": "ncsa", "amt": 200, "cash": false}, {"id": 3002, "date": "2026-02-02", "name": "Car Insurance (half)", "cat": "insurance", "amt": 53.62, "cash": false}, {"id": 3003, "date": "2026-02-02", "name": "Phone Bill (half)", "cat": "phone", "amt": 18.17, "cash": false}, {"id": 3004, "date": "2026-02-02", "name": "Costa Vida", "cat": "food_fun", "amt": 12.18, "cash": false}, {"id": 3005, "date": "2026-02-02", "name": "Big Juds (eating there)", "cat": "food_fun", "amt": 15.52, "cash": false}, {"id": 3006, "date": "2026-02-02", "name": "Fixxology", "cat": "personal", "amt": 6.75, "cash": false}, {"id": 3007, "date": "2026-02-02", "name": "Crumbl", "cat": "food_fun", "amt": 5.6, "cash": false}, {"id": 3008, "date": "2026-02-02", "name": "Walmart", "cat": "shopping", "amt": 8.45, "cash": false}, {"id": 3009, "date": "2026-02-04", "name": "Chevron", "cat": "gas", "amt": 10, "cash": false}, {"id": 3010, "date": "2026-02-04", "name": "White Pine Industries", "cat": "personal", "amt": 2.65, "cash": false}, {"id": 3011, "date": "2026-02-04", "name": "Family Dollar", "cat": "shopping", "amt": 5.57, "cash": false}, {"id": 3012, "date": "2026-02-05", "name": "Shell Oil", "cat": "gas", "amt": 4.97, "cash": false}, {"id": 3013, "date": "2026-02-06", "name": "Dave's Jubilee", "cat": "review", "amt": 4.41, "cash": false}, {"id": 3014, "date": "2026-02-09", "name": "Chevron", "cat": "gas", "amt": 20, "cash": false}, {"id": 3015, "date": "2026-02-09", "name": "Crumbl", "cat": "food_fun", "amt": 5.6, "cash": false}, {"id": 3016, "date": "2026-02-09", "name": "McDonald's", "cat": "food_fun", "amt": 4.02, "cash": false}, {"id": 3017, "date": "2026-02-10", "name": "Chevron", "cat": "gas", "amt": 10.03, "cash": false}, {"id": 3018, "date": "2026-02-10", "name": "Fixxology", "cat": "personal", "amt": 3.69, "cash": false}, {"id": 3019, "date": "2026-02-11", "name": "Arctic Circle", "cat": "food_fun", "amt": 8.04, "cash": false}, {"id": 3020, "date": "2026-02-12", "name": "Crumbl", "cat": "food_fun", "amt": 5.6, "cash": false}, {"id": 3021, "date": "2026-02-17", "name": "UPS Shipping", "cat": "shopping", "amt": 20.23, "cash": false}, {"id": 3022, "date": "2026-02-17", "name": "Chevron", "cat": "gas", "amt": 13, "cash": false}, {"id": 3023, "date": "2026-02-19", "name": "Chevron", "cat": "gas", "amt": 20, "cash": false}, {"id": 3024, "date": "2026-02-20", "name": "Shell Oil", "cat": "gas", "amt": 7.85, "cash": false}, {"id": 3025, "date": "2026-02-23", "name": "Cafe Zupas", "cat": "food_fun", "amt": 17.78, "cash": false}, {"id": 3026, "date": "2026-02-23", "name": "Conoco/Chevron/Shell (gas)", "cat": "gas", "amt": 44.76, "cash": false}, {"id": 3027, "date": "2026-02-23", "name": "Crumbl", "cat": "food_fun", "amt": 25.41, "cash": false}, {"id": 3028, "date": "2026-02-23", "name": "Maverik", "cat": "gas", "amt": 4.23, "cash": false}]}, "Mar 2026": {"income": {"bigJuds": [{"id": "bj17", "label": "Tips \u2014 Wed Mar 4", "amt": 20}, {"id": "bj18", "label": "Tips \u2014 Wed Mar 5", "amt": 0}, {"id": "bj19", "label": "Tips \u2014 Fri Mar 7", "amt": 0}, {"id": "bj20", "label": "Tips \u2014 Mon Mar 10", "amt": 0}, {"id": "bj21", "label": "Tips \u2014 Wed Mar 12", "amt": 0}, {"id": "bj22", "label": "Tips \u2014 Fri Mar 14", "amt": 0}, {"id": "bj23", "label": "", "amt": 0}, {"id": "bj24", "label": "", "amt": 0}, {"id": "s1001", "label": "", "amt": 0}], "whitePine": [{"id": "wp17", "label": "Hourly pay \u2014 Tue Mar 4", "amt": 0}, {"id": "wp18", "label": "Hourly pay \u2014 Tue Mar 11", "amt": 0}, {"id": "wp19", "label": "Hourly pay \u2014 Tue Mar 18", "amt": 0}, {"id": "wp20", "label": "Hourly pay \u2014 Tue Mar 25", "amt": 0}, {"id": "wp21", "label": "", "amt": 0}, {"id": "wp22", "label": "", "amt": 0}, {"id": "wp23", "label": "", "amt": 0}, {"id": "wp24", "label": "", "amt": 0}], "deposits": [{"id": "dp13", "label": "Deposit  Mon Mar 2", "amt": 362}, {"id": "dp14", "label": "Deposit Wed Mar 4", "amt": 49.21}, {"id": "dp15", "label": "", "amt": 0}, {"id": "dp16", "label": "", "amt": 0}, {"id": "dp17", "label": "", "amt": 0}, {"id": "dp18", "label": "", "amt": 0}, {"id": "s1016", "label": "", "amt": 0}, {"id": "s1017", "label": "", "amt": 0}], "other": [{"id": "ot9", "label": "REIMB Mom big juds dinner ", "amt": 20}, {"id": "ot10", "label": "Transfer Mon 9", "amt": 2.81}, {"id": "ot11", "label": "", "amt": 0}, {"id": "ot12", "label": "", "amt": 0}, {"id": "s1018", "label": "", "amt": 0}, {"id": "s1019", "label": "", "amt": 0}], "interest": [{"id": "int1a", "label": "", "amt": 0}, {"id": "int1b", "label": "", "amt": 0}]}, "spending": [{"id": 1002, "date": "2026-03-09", "name": "TST JAMBA JUICE - 025 REXBURG ID", "merchant": "DBT CRD 1032 32287310 TST JAMBA JUICE - 025 REXBURG ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 32287310 TST JAMBA JUICE - 025 REXBURG ID C# 6131", "cat": "food_fun", "amt": 19.48, "cash": false}, {"id": 1003, "date": "2026-03-09", "name": "CHEVRON 0374185 ASHTON ID", "merchant": "DBT CRD 1032 74579043 CHEVRON 0374185 ASHTON ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 74579043 CHEVRON 0374185 ASHTON ID C# 6131", "cat": "gas", "amt": 15, "cash": false}, {"id": 1004, "date": "2026-03-09", "name": "DUTCH BROS", "merchant": "DBT CRD 1032 41400405 DUTCH BROS ID0906 REXBURG ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 41400405 DUTCH BROS ID0906 REXBURG ID C# 6131", "cat": "food_fun", "amt": 12.43, "cash": false}, {"id": 1005, "date": "2026-03-09", "name": "MCDONALD S", "merchant": "DBT CRD 1032 52937782 MCDONALD S F5138 REXBURG ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 52937782 MCDONALD S F5138 REXBURG ID C# 6131", "cat": "food_fun", "amt": 4.02, "cash": false}, {"id": 1006, "date": "2026-03-09", "name": "ULTA", "merchant": "DBT CRD 1032 40479587 ULTA #1123 AMMON ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 40479587 ULTA #1123 AMMON ID C# 6131", "cat": "personal", "amt": 71.02, "cash": false}, {"id": 1007, "date": "2026-03-09", "name": "CHEVRON 0374185 ASHTON ID", "merchant": "DBT CRD 1032 71229049 CHEVRON 0374185 ASHTON ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 71229049 CHEVRON 0374185 ASHTON ID C# 6131", "cat": "gas", "amt": 30, "cash": false}, {"id": 1008, "date": "2026-03-09", "name": "PRETZELMAKER IDAHO FALLS ID", "merchant": "DBT CRD 1032 73582301 PY PRETZELMAKER IDAHO FALLS ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 73582301 PY PRETZELMAKER IDAHO FALLS ID C# 6131", "cat": "food_fun", "amt": 7.9, "cash": false}, {"id": 1009, "date": "2026-03-09", "name": "GNC IDAHO FALLS ID", "merchant": "DBT CRD 1032 65899765 GNC IDAHO FALLS ID C# 6131", "location": "", "rawLine": "DBT CRD 1032 65899765 GNC IDAHO FALLS ID C# 6131", "cat": "shopping", "amt": 4.23, "cash": false}, {"id": 1010, "date": "2026-03-09", "name": "1741 00163192 TARGET T-1082 2171 S 25TH E IDAHO FALLS ID", "merchant": "1741 00163192 TARGET T-1082 2171 S 25TH E IDAHO FALLS ID C# 6131", "location": "", "rawLine": "1741 00163192 TARGET T-1082 2171 S 25TH E IDAHO FALLS ID C# 6131", "cat": "shopping", "amt": 15.26, "cash": false}, {"id": 1011, "date": "2026-03-06", "name": "DAVE S JUBILEE ASHTON ID", "merchant": "DBT CRD 0914 35760965 DAVE S JUBILEE ASHTON ID C# 6131", "location": "", "rawLine": "DBT CRD 0914 35760965 DAVE S JUBILEE ASHTON ID C# 6131", "cat": "groceries_spend", "amt": 23.6, "cash": false}, {"id": 1012, "date": "2026-03-06", "name": "BROULIM S", "merchant": "DBT CRD 0914 17708187 BROULIM S #6 REXBURG ID C# 6131", "location": "", "rawLine": "DBT CRD 0914 17708187 BROULIM S #6 REXBURG ID C# 6131", "cat": "groceries_spend", "amt": 2.96, "cash": false}, {"id": 1013, "date": "2026-03-05", "name": "CHEVRON 0374185 ASHTON ID", "merchant": "DBT CRD 0912 26576654 CHEVRON 0374185 ASHTON ID C# 6131", "location": "", "rawLine": "DBT CRD 0912 26576654 CHEVRON 0374185 ASHTON ID C# 6131", "cat": "gas", "amt": 15, "cash": false}, {"id": 1014, "date": "2026-03-05", "name": "MCDONALD S", "merchant": "DBT CRD 0912 33444474 MCDONALD S F36056 REXBURG ID C# 6131", "location": "", "rawLine": "DBT CRD 0912 33444474 MCDONALD S F36056 REXBURG ID C# 6131", "cat": "food_fun", "amt": 11.31, "cash": false}, {"id": 1015, "date": "2026-03-03", "name": "TRANSFER FROM X3159 TO X3423", "merchant": "TRANSFER FROM X3159 TO X3423", "location": "", "rawLine": "TRANSFER FROM X3159 TO X3423", "cat": "ncsa", "amt": 200, "cash": false}, {"id": 1020, "date": "2026-03-07", "name": "drinks for me and jill", "merchant": "Starbucks", "cat": "food_fun", "amt": 26, "cash": true}, {"id": 1021, "date": "2026-03-09", "name": "White Pine Spa work trip", "cat": "gas", "amt": 0.19, "cash": false, "needOverride": "need"}, {"id": 1023, "date": "2026-03-11", "name": "White Pine Spa work trip", "cat": "gas", "amt": 0.19, "cash": false, "needOverride": "need"}, {"id": 1025, "date": "2026-03-12", "name": "White Pine Spa work trip", "cat": "gas", "amt": 0.19, "cash": false, "needOverride": "need"}, {"id": 1027, "date": "2026-03-03", "name": "White Pine Spa work trip", "cat": "gas", "amt": 0.19, "cash": false, "needOverride": "need"}, {"id": 1028, "date": "2026-03-01", "name": "Car Insurance (half)", "cat": "insurance", "amt": 53.62, "cash": false}, {"id": 1029, "date": "2026-03-01", "name": "Phone Bill (half)", "cat": "phone", "amt": 18.17, "cash": false}], "goals": {"ncsa": 200, "insurance": 53.62, "phone": 18.17, "savingsGoalTier": "", "savingsGoalAmt": 0}, "workTrips": {"bigJuds": [], "whitePine": [{"id": 1022, "date": "2026-03-09", "miles": 1.2, "cost": 0.192, "logged": true}, {"id": 1024, "date": "2026-03-11", "miles": 1.2, "cost": 0.192, "logged": true}, {"id": 1026, "date": "2026-03-12", "miles": 1.2, "cost": 0.192, "logged": true}, {"id": 1028, "date": "2026-03-03", "miles": 1.2, "cost": 0.192, "logged": true}], "church": []}, "funTrips": []}}, "gasPrice": 3.2};
+}
+function saveDB() {
+  localStorage.setItem(STORE, JSON.stringify(DB));
+  const n = document.getElementById('saveNotice');
+  n.style.display='block';
+  clearTimeout(window._saveT);
+  window._saveT = setTimeout(()=>n.style.display='none', 2000);
+}
+
+var DB = loadDB();
+if (!DB) {
+  // Seed with Jan/Feb/Mar 2026 from her real transactions
+  DB = {
+    currentMonth: 'Mar 2026',
+    nextId: 1000,
+    months: {
+      'Jan 2026': {
+        income: {
+          bigJuds:   [{id:'bj1',label:'Big Juds check',amt:300},{id:'bj2',label:'Tips — Mon Jan 6',amt:0},{id:'bj3',label:'Tips — Wed Jan 8',amt:0},{id:'bj4',label:'Tips — Fri Jan 10',amt:0},{id:'bj5',label:'Tips — Sat Jan 11',amt:0},{id:'bj6',label:'',amt:0},{id:'bj7',label:'',amt:0},{id:'bj8',label:'',amt:0}],
+          whitePine: [{id:'wp1',label:'Hourly pay — Tue Jan 7',amt:0},{id:'wp2',label:'Hourly pay — Tue Jan 14',amt:0},{id:'wp3',label:'Hourly pay — Tue Jan 21',amt:0},{id:'wp4',label:'Hourly pay — Tue Jan 28',amt:0},{id:'wp5',label:'',amt:0},{id:'wp6',label:'',amt:0},{id:'wp7',label:'',amt:0},{id:'wp8',label:'',amt:0}],
+          deposits:  [{id:'dp1',label:'Regular deposit',amt:100},{id:'dp2',label:'Regular deposit',amt:42.24},{id:'dp3',label:'Regular deposit',amt:22.41},{id:'dp4',label:'',amt:0},{id:'dp5',label:'',amt:0},{id:'dp6',label:'',amt:0}],
+          other:     [{id:'ot1',label:'Gas money (Venmo)',amt:25},{id:'ot2',label:'Mom reimbursements',amt:17.24},{id:'ot3',label:'',amt:0},{id:'ot4',label:'',amt:0}],
+        },
+        spending: [
+          {id:2001,date:'2026-01-02',name:'Dairy Queen',cat:'food_fun',amt:11.32,cash:false},
+          {id:2002,date:'2026-01-02',name:"McDonald's",cat:'food_fun',amt:4.55,cash:false},
+          {id:2003,date:'2026-01-02',name:'Walmart',cat:'shopping',amt:23.20,cash:false},
+          {id:2004,date:'2026-01-05',name:'Chevron',cat:'gas',amt:20.00,cash:false},
+          {id:2005,date:'2026-01-05',name:'Big Juds (eating there)',cat:'food_fun',amt:14.14,cash:false},
+          {id:2006,date:'2026-01-05',name:'White Pine Industries',cat:'personal',amt:7.63,cash:false},
+          {id:2007,date:'2026-01-05',name:'Family Dollar',cat:'shopping',amt:10.71,cash:false},
+          {id:2008,date:'2026-01-07',name:'Shell Oil',cat:'gas',amt:2.11,cash:false},
+          {id:2009,date:'2026-01-07',name:'Subway',cat:'food_fun',amt:0.46,cash:false},
+          {id:2010,date:'2026-01-09',name:'Shell Oil',cat:'gas',amt:7.92,cash:false},
+          {id:2011,date:'2026-01-12',name:'Cal Ranch',cat:'shopping',amt:26.50,cash:false},
+          {id:2012,date:'2026-01-12',name:'Costa Vida',cat:'food_fun',amt:17.03,cash:false},
+          {id:2013,date:'2026-01-12',name:'Starbucks',cat:'food_fun',amt:14.42,cash:false},
+          {id:2014,date:'2026-01-12',name:'Crumbl',cat:'food_fun',amt:5.60,cash:false},
+          {id:2015,date:'2026-01-13',name:'Chevron',cat:'gas',amt:15.01,cash:false},
+          {id:2016,date:'2026-01-16',name:'Starbucks',cat:'food_fun',amt:7.31,cash:false},
+          {id:2017,date:'2026-01-20',name:'Chevron',cat:'gas',amt:20.01,cash:false},
+          {id:2018,date:'2026-01-20',name:'Jamba Juice',cat:'food_fun',amt:13.23,cash:false},
+          {id:2019,date:'2026-01-20',name:'Costa Vida',cat:'food_fun',amt:12.18,cash:false},
+          {id:2020,date:'2026-01-20',name:'Starbucks',cat:'food_fun',amt:10.76,cash:false},
+          {id:2021,date:'2026-01-20',name:'Pretzelmaker',cat:'food_fun',amt:6.84,cash:false},
+          {id:2022,date:'2026-01-20',name:'Love Olive Co',cat:'shopping',amt:95.93,cash:false},
+          {id:2023,date:'2026-01-20',name:'Starbucks',cat:'food_fun',amt:10.76,cash:false},
+          {id:2024,date:'2026-01-26',name:'Chevron',cat:'gas',amt:35.00,cash:false},
+          {id:2025,date:'2026-01-26',name:'White Pine Industries',cat:'personal',amt:1.91,cash:false},
+          {id:2026,date:'2026-01-27',name:'Chevron',cat:'gas',amt:54.26,cash:false},
+          {id:2027,date:'2026-01-27',name:'Subway',cat:'food_fun',amt:6.35,cash:false},
+          {id:2028,date:'2026-01-27',name:'Exxon',cat:'gas',amt:2.11,cash:false},
+          {id:2029,date:'2026-01-28',name:'Shell Oil',cat:'gas',amt:10.13,cash:false},
+        ]
+      },
+      'Feb 2026': {
+        income: {
+          bigJuds:   [{id:'bj9',label:'Big Juds check',amt:0},{id:'bj10',label:'Tips — Mon Feb 3',amt:0},{id:'bj11',label:'Tips — Wed Feb 5',amt:0},{id:'bj12',label:'Tips — Fri Feb 7',amt:0},{id:'bj13',label:'Tips — Mon Feb 10',amt:0},{id:'bj14',label:'Tips — Wed Feb 12',amt:0},{id:'bj15',label:'Tips — Fri Feb 14',amt:0},{id:'bj16',label:'',amt:0}],
+          whitePine: [{id:'wp9',label:'Hourly pay — Tue Feb 4',amt:0},{id:'wp10',label:'Hourly pay — Tue Feb 11',amt:0},{id:'wp11',label:'Hourly pay — Tue Feb 18',amt:0},{id:'wp12',label:'Hourly pay — Tue Feb 25',amt:0},{id:'wp13',label:'',amt:0},{id:'wp14',label:'',amt:0},{id:'wp15',label:'',amt:0},{id:'wp16',label:'',amt:0}],
+          deposits:  [{id:'dp7',label:'Regular deposit',amt:46.12},{id:'dp8',label:'Regular deposit',amt:76},{id:'dp9',label:'Regular deposit',amt:32},{id:'dp10',label:'Remote deposit',amt:10.19},{id:'dp11',label:'',amt:0},{id:'dp12',label:'',amt:0}],
+          other:     [{id:'ot5',label:'K SSA reimb food',amt:14.63},{id:'ot6',label:'Reimb from mom',amt:10.54},{id:'ot7',label:'',amt:0},{id:'ot8',label:'',amt:0}],
+        },
+        spending: [
+          {id:3001,date:'2026-02-02',name:'NCSA Payment',cat:'ncsa',amt:200.00,cash:false},
+          {id:3002,date:'2026-02-02',name:'Car Insurance (half)',cat:'insurance',amt:53.62,cash:false},
+          {id:3003,date:'2026-02-02',name:'Phone Bill (half)',cat:'phone',amt:18.17,cash:false},
+          {id:3004,date:'2026-02-02',name:'Costa Vida',cat:'food_fun',amt:12.18,cash:false},
+          {id:3005,date:'2026-02-02',name:'Big Juds (eating there)',cat:'food_fun',amt:15.52,cash:false},
+          {id:3006,date:'2026-02-02',name:'Fixxology',cat:'personal',amt:6.75,cash:false},
+          {id:3007,date:'2026-02-02',name:'Crumbl',cat:'food_fun',amt:5.60,cash:false},
+          {id:3008,date:'2026-02-02',name:'Walmart',cat:'shopping',amt:8.45,cash:false},
+          {id:3009,date:'2026-02-04',name:'Chevron',cat:'gas',amt:10.00,cash:false},
+          {id:3010,date:'2026-02-04',name:'White Pine Industries',cat:'personal',amt:2.65,cash:false},
+          {id:3011,date:'2026-02-04',name:'Family Dollar',cat:'shopping',amt:5.57,cash:false},
+          {id:3012,date:'2026-02-05',name:'Shell Oil',cat:'gas',amt:4.97,cash:false},
+          {id:3013,date:'2026-02-06',name:"Dave's Jubilee",cat:'review',amt:4.41,cash:false},
+          {id:3014,date:'2026-02-09',name:'Chevron',cat:'gas',amt:20.00,cash:false},
+          {id:3015,date:'2026-02-09',name:'Crumbl',cat:'food_fun',amt:5.60,cash:false},
+          {id:3016,date:'2026-02-09',name:"McDonald's",cat:'food_fun',amt:4.02,cash:false},
+          {id:3017,date:'2026-02-10',name:'Chevron',cat:'gas',amt:10.03,cash:false},
+          {id:3018,date:'2026-02-10',name:'Fixxology',cat:'personal',amt:3.69,cash:false},
+          {id:3019,date:'2026-02-11',name:'Arctic Circle',cat:'food_fun',amt:8.04,cash:false},
+          {id:3020,date:'2026-02-12',name:'Crumbl',cat:'food_fun',amt:5.60,cash:false},
+          {id:3021,date:'2026-02-17',name:'UPS Shipping',cat:'shopping',amt:20.23,cash:false},
+          {id:3022,date:'2026-02-17',name:'Chevron',cat:'gas',amt:13.00,cash:false},
+          {id:3023,date:'2026-02-19',name:'Chevron',cat:'gas',amt:20.00,cash:false},
+          {id:3024,date:'2026-02-20',name:'Shell Oil',cat:'gas',amt:7.85,cash:false},
+          {id:3025,date:'2026-02-23',name:'Cafe Zupas',cat:'food_fun',amt:17.78,cash:false},
+          {id:3026,date:'2026-02-23',name:'Conoco/Chevron/Shell (gas)',cat:'gas',amt:44.76,cash:false},
+          {id:3027,date:'2026-02-23',name:'Crumbl',cat:'food_fun',amt:25.41,cash:false},
+          {id:3028,date:'2026-02-23',name:'Maverik',cat:'gas',amt:4.23,cash:false},
+        ]
+      },
+      'Mar 2026': {
+        income: {
+          bigJuds:   [{id:'bj17',label:'Tips — Mon Mar 3',amt:0},{id:'bj18',label:'Tips — Wed Mar 5',amt:0},{id:'bj19',label:'Tips — Fri Mar 7',amt:0},{id:'bj20',label:'Tips — Mon Mar 10',amt:0},{id:'bj21',label:'Tips — Wed Mar 12',amt:0},{id:'bj22',label:'Tips — Fri Mar 14',amt:0},{id:'bj23',label:'',amt:0},{id:'bj24',label:'',amt:0}],
+          whitePine: [{id:'wp17',label:'Hourly pay — Tue Mar 4',amt:0},{id:'wp18',label:'Hourly pay — Tue Mar 11',amt:0},{id:'wp19',label:'Hourly pay — Tue Mar 18',amt:0},{id:'wp20',label:'Hourly pay — Tue Mar 25',amt:0},{id:'wp21',label:'',amt:0},{id:'wp22',label:'',amt:0},{id:'wp23',label:'',amt:0},{id:'wp24',label:'',amt:0}],
+          deposits:  [{id:'dp13',label:'',amt:0},{id:'dp14',label:'',amt:0},{id:'dp15',label:'',amt:0},{id:'dp16',label:'',amt:0},{id:'dp17',label:'',amt:0},{id:'dp18',label:'',amt:0}],
+          other:     [{id:'ot9',label:'',amt:0},{id:'ot10',label:'',amt:0},{id:'ot11',label:'',amt:0},{id:'ot12',label:'',amt:0}],
+          interest:  [{id:'int1a',label:'',amt:0},{id:'int1b',label:'',amt:0}],
+        },
+        spending: []
+      }
+    }
+  };
+  saveDB();
+}
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+// Auto-switch to today's month tab if it exists; otherwise fall back to the most recent tab
+(function() {
+  var now = new Date();
+  var autoLabel = now.toLocaleString('en-US', {month:'short'}) + ' ' + now.getFullYear();
+  if(DB.months && DB.months[autoLabel]) {
+    DB.currentMonth = autoLabel;
+  } else if(DB.months) {
+    var keys = Object.keys(DB.months);
+    if(keys.length) DB.currentMonth = keys[keys.length - 1];
+  }
+})();
+let currentMonth = DB.currentMonth || 'Mar 2026';
+let currentView = 'overview';
+let spendFilter = 'all';
+let editSpendId = null;
+
+const $f = n => '$' + Math.abs(parseFloat(n)||0).toFixed(2);
+const today = () => new Date().toISOString().slice(0,10);
+
+function getM() { return DB.months[currentMonth]; }
+
+// ══════════════════════════════════════════
+// INCOME CALCS
+// ══════════════════════════════════════════
+function slotTotal(arr) { return arr.reduce((s,x)=>s+(parseFloat(x.amt)||0),0); }
+function totalIncome() {
+  const inc = getM().income;
+  return ['bigJuds','whitePine','deposits','other','interest'].reduce((s,k)=>s+slotTotal(inc[k]||[]),0);
+}
+
+// ══════════════════════════════════════════
+// SPENDING CALCS
+// ══════════════════════════════════════════
+function totalSpend() { return getM().spending.reduce((s,x)=>s+x.amt,0); }
+function spendByCategory() {
+  const map = {};
+  getM().spending.forEach(x => { map[x.cat]=(map[x.cat]||0)+x.amt; });
+  return map;
+}
+function needsTotal() { return getM().spending.filter(x=>NEEDS_CATS.includes(x.cat)).reduce((s,x)=>s+x.amt,0); }
+function wantsTotal() { return getM().spending.filter(x=>WANTS_CATS.includes(x.cat)).reduce((s,x)=>s+x.amt,0); }
+
+// ══════════════════════════════════════════
+// MONTH TABS
+// ══════════════════════════════════════════
+function monthSavePct(mKey) {
+  var mData = DB.months[mKey];
+  if(!mData) return null;
+  var inc = ['bigJuds','whitePine','deposits','other','interest'].reduce(function(s,k){ return s + slotTotal(mData.income[k]||[]); }, 0);
+  if(inc <= 0) return null;
+  var spend = mData.spending.reduce(function(s,x){ return s+x.amt; }, 0);
+  return Math.round((inc - spend) / inc * 100);
+}
+
+function updateOverviewTabLabel() {
+  var btn = document.getElementById('overviewTabBtn');
+  if(btn) btn.textContent = currentMonth + ' Overview';
+}
+
+function renderMonthTabs() {
+  document.getElementById('mbar').innerHTML =
+    Object.keys(DB.months).map(function(m) {
+      var isActive = m === currentMonth;
+      var pct = monthSavePct(m);
+      var sub = pct !== null ? '<sup style="font-size:9px;font-weight:800;opacity:.75;margin-left:3px;letter-spacing:.06em;">'+pct+'%</sup>' : '';
+      var cls = 'mtab' + (isActive ? ' active' : '');
+      return '<button class="'+cls+'" onclick="switchMonth(&quot;'+m+'&quot;)">'+m+sub+'</button>';
+    }).join('') + '<button class="mtab-add" onclick="openMonthModal()">+</button>';
+  updateOverviewTabLabel();
+  // Scroll active tab into view
+  var activeTab = document.querySelector('.mtab.active, .mtab[style*="rose"]');
+  if(activeTab) activeTab.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+}
+function switchMonth(m) {
+  currentMonth = m;
+  DB.currentMonth = m;
+  saveDB();
+  renderAll();
+}
+
+// ══════════════════════════════════════════
+// OVERVIEW VIEW
+// ══════════════════════════════════════════
+function renderMerchantSummary() {
+  var el = document.getElementById('merchantSummary');
+  if(!el) return;
+  var spending = getM().spending;
+  var inc = totalIncome();
+  if(!spending.length){ el.innerHTML='<div style="font-size:12px;color:var(--muted);padding:4px 0;">No spending logged yet.</div>'; return; }
+
+  // Group by merchant name (fallback to name)
+  var map = {};
+  spending.forEach(function(x) {
+    var key = (x.merchant || x.name || 'Unknown').trim();
+    if(!map[key]) map[key] = {merchant:key, total:0, count:0, cat:x.cat};
+    map[key].total += x.amt;
+    map[key].count++;
+  });
+
+  // Sort by total descending
+  var sorted = Object.values(map).sort(function(a,b){ return b.total-a.total; });
+  var maxAmt = sorted[0] ? sorted[0].total : 1;
+
+  el.innerHTML = sorted.map(function(m) {
+    var barW = Math.round(m.total / maxAmt * 100);
+    var pctInc = inc > 0 ? (m.total/inc*100).toFixed(1)+'% of income' : '';
+    var col = CAT_COLORS[m.cat] || '#94a3b8';
+    return '<div style="margin-bottom:12px;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;">'
+      + '<span style="font-size:13px;font-weight:700;color:var(--text);">'+m.merchant+'</span>'
+      + '<span style="font-size:12px;color:var(--muted);">'+$f(m.total)+(pctInc?' <span style="color:'+col+';font-size:11px;">('+pctInc+')</span>':'')+'</span>'
+      + '</div>'
+      + '<div style="height:8px;border-radius:4px;background:var(--card2);overflow:hidden;">'
+      + '<div style="height:100%;width:'+barW+'%;background:'+col+';border-radius:4px;transition:width .4s;"></div>'
+      + '</div>'
+      + '<div style="font-size:10px;color:var(--muted);margin-top:2px;">'+m.count+' transaction'+(m.count>1?'s':'')+' · '+(CAT_LABELS[m.cat]||m.cat)+'</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderOverview() {
+  const inc = totalIncome();
+  const spend = totalSpend();
+  const net = inc - spend;
+  const isProfit = net >= 0;
+
+  document.getElementById('ovCards').innerHTML = `
+    <div class="sc"><div class="lbl">Total Income</div><div class="val" style="color:var(--mint)">${$f(inc)}</div><div class="sub">all sources this month</div></div>
+    <div class="sc"><div class="lbl">Total Spending</div><div class="val" style="color:var(--rose)">${$f(spend)}</div><div class="sub">${getM().spending.length} transactions</div></div>
+    <div class="sc"><div class="lbl">${isProfit?'Surplus 🎉':'Deficit ⚠️'}</div><div class="val" style="color:${isProfit?'var(--green)':'var(--red)'}">${$f(net)}</div><div class="sub">${isProfit?'money left over':'over budget'}</div></div>
+    <div class="sc"><div class="lbl">Needs Paid</div><div class="val" style="color:var(--sky)">${$f(needsTotal())}</div><div class="sub">bills + gas</div></div>`;
+
+  // Needs vs wants
+  const needs = getM().spending.filter(x=>NEEDS_CATS.includes(x.cat));
+  const wants = getM().spending.filter(x=>WANTS_CATS.includes(x.cat));
+  const renderItems = (items,id) => {
+    const byCat = {};
+    items.forEach(x=>byCat[x.cat]=(byCat[x.cat]||0)+x.amt);
+    document.getElementById(id).innerHTML = Object.entries(byCat).map(([c,a])=>`
+      <div class="nvw-item">
+        <span class="nvw-item-name">${CAT_LABELS[c]||c}</span>
+        <span class="nvw-item-amt" style="color:${CAT_COLORS[c]||'#fff'}">${$f(a)}</span>
+      </div>`).join('') || '<div style="color:var(--muted);font-size:13px;padding:8px 0">Nothing yet</div>';
+  };
+  renderItems(needs,'needsList');
+  renderItems(wants,'wantsList');
+  document.getElementById('needsTotal').textContent = $f(needsTotal());
+  document.getElementById('wantsTotal').textContent = $f(wantsTotal());
+
+  // Transfer by 15th alert
+  const today_d = new Date();
+  const dayOfMonth = today_d.getDate();
+  // Auto-detect transfer done by checking if ncsa, insurance, phone all logged
+  const spending = getM().spending;
+  const hasNCSA      = spending.some(x=>x.cat==='ncsa'||x.cat==='bill_ncsa');
+  const hasInsurance = spending.some(x=>x.cat==='insurance'||x.cat==='bill_ins');
+  const hasPhone     = spending.some(x=>x.cat==='phone'||x.cat==='bill_phone');
+  const allLogged    = hasNCSA && hasInsurance && hasPhone;
+  const anyLogged    = hasNCSA || hasInsurance || hasPhone;
+
+  const transferEl = document.getElementById('transferAlert');
+  if(transferEl) {
+    if(allLogged) {
+      transferEl.setAttribute('style','display:block;background:rgba(61,214,163,.07);border:1px solid rgba(61,214,163,.3);border-radius:10px;padding:11px 16px;font-size:12px;color:var(--mint);margin-bottom:10px;');
+      transferEl.innerHTML = '✅ <strong>All needs logged for ' + currentMonth + '</strong> — transfer the total to the shared account by the 15th if you haven\'t already.';
+    } else {
+      const urgency = dayOfMonth >= 13 ? 'color:#ff6b8a;border-color:#ff6b8a;background:rgba(255,107,138,.1)' : 'color:#7aaee8;border-color:#4a7fc1;background:rgba(90,140,255,.1)';
+      const daysLeft = 15 - dayOfMonth;
+      const logged = [hasNCSA?'NCSA ✓':null, hasInsurance?'Insurance ✓':null, hasPhone?'Phone ✓':null].filter(Boolean);
+      const missing = [!hasNCSA?'NCSA $200':null, !hasInsurance?'Insurance $53.62':null, !hasPhone?'Phone $18.17':null].filter(Boolean);
+      const statusLine = anyLogged
+        ? ' Logged: <strong>'+logged.join(', ')+'</strong>. Still need: <strong style="color:inherit">'+missing.join(', ')+'</strong>.'
+        : ' Still need to log: <strong style="color:inherit">'+missing.join(', ')+'</strong>.';
+      const msg = dayOfMonth > 15
+        ? '⚠️ <strong>Transfer overdue!</strong> Your needs payment to the shared account was due by the 15th.' + statusLine
+        : daysLeft <= 2
+          ? '⏰ <strong>Transfer due very soon</strong> — by the 15th.' + statusLine
+          : '📅 <strong>Needs transferred by the 15th.</strong>' + statusLine;
+      transferEl.setAttribute('style','display:block;border-radius:10px;padding:11px 16px;font-size:12px;margin-bottom:10px;border:1px solid;'+urgency);
+      transferEl.innerHTML = msg + ' <span style="margin-left:8px;font-size:11px;opacity:.7">→ transfer them, then log them in the <button onclick="setView(\'spending\')" style="background:none;border:none;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;color:inherit;font-family:sans-serif;padding:0;">Spending tab</button></span>';
+    }
+  }
+
+  // ── Tier achievement banner ──
+  const t = calcTiers();
+  const tierBanner  = document.getElementById('tierBanner');
+  const tierTracker = document.getElementById('tierTracker');
+
+  // Achievement banner styles by tier
+  const tierStyles = {
+    best:              { bg:'rgba(167,139,250,.1)', border:'#a78bfa', color:'#a78bfa', icon:'🌟', label:'Best Month!',          msg:'You saved 80%+ of your income this month. That\'s incredible — college fund is growing!' },
+    better:            { bg:'rgba(96,165,250,.1)',  border:'#60a5fa', color:'#60a5fa', icon:'✨', label:'Better Month!',         msg:'You saved 60%+ this month. Great discipline — keep it up and try for Best next month!' },
+    good:              { bg:'rgba(61,214,163,.1)',  border:'#3dd6a3', color:'#3dd6a3', icon:'✅', label:'Good Month!',           msg:'You saved 50%+ this month. Solid work — see if you can push to 60% next month.' },
+    needs_improvement: { bg:'rgba(120,30,50,.18)', border:'#8b2244', color:'#ffffff', icon:'💪', label:'Needs Improvement',     msg:'It sounds like this month was a tough one — and that makes sense. The question is, what\'s one thing you could do differently next month? That one change could be the difference between where you are and where you want to be.' },
+  };
+  const ts = tierStyles[t.tier];
+  if(tierBanner) {
+    tierBanner.style.cssText = 'display:block;border-radius:10px;padding:13px 16px;font-size:13px;margin-bottom:10px;background:'+ts.bg+';border:1px solid '+ts.border+';color:'+ts.color+';';
+    tierBanner.innerHTML = ts.icon+' <strong>'+ts.label+'</strong> '
+      + '<span style="font-size:12px;opacity:.85">'+ts.msg+'</span>'
+      + ' <span style="margin-left:8px;font-size:12px;opacity:.6">Saved: <strong>'+$f(t.saved)+'</strong> ('+(t.savePct*100).toFixed(0)+'% of income)</span>';
+  }
+
+  // On-track tracker — based on income logged SO FAR this month
+  if(tierTracker && t.inc > 0) {
+    // How much she can still spend (on top of what she already has) and hit each tier
+    // maxSpend = income * (1 - savePct), so room = maxSpend - currentSpend
+    const maxSpendBest   = t.inc * (1 - 0.80);
+    const maxSpendBetter = t.inc * (1 - 0.60);
+    const maxSpendGood   = t.inc * (1 - 0.50);
+    const roomBest   = maxSpendBest   - t.spend;
+    const roomBetter = maxSpendBetter - t.spend;
+    const roomGood   = maxSpendGood   - t.spend;
+
+    const pct = (t.savePct * 100).toFixed(0);
+    const savedSoFar = '<div style="padding:8px 0 10px;border-bottom:1px solid var(--border);margin-bottom:6px;">'
+      + '<span style="color:var(--muted);font-size:12px;">Saved so far this month: </span>'
+      + '<span style="font-family:Playfair Display,serif;font-size:17px;font-weight:700;color:var(--mint);">'+$f(t.saved)+'</span>'
+      + '<span style="color:var(--muted);font-size:12px;margin-left:6px;">('+pct+'% of '+$f(t.inc)+' earned)</span>'
+      + '</div>';
+
+    const makeRow = (color, icon, label, room, last) => {
+      const border = last ? '' : 'border-bottom:1px solid var(--border);';
+      if(room >= 0) {
+        return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;'+border+'">'
+          +'<span style="color:'+color+';font-weight:700;font-size:13px;">'+icon+' '+label+'</span>'
+          +'<span style="font-size:12px;color:var(--text);">spend up to <strong style="color:'+color+';">'+$f(room)+'</strong> more</span>'
+          +'</div>';
+      } else {
+        return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;'+border+'">'
+          +'<span style="color:'+color+';font-weight:700;font-size:13px;">'+icon+' '+label+'</span>'
+          +'<span style="font-size:12px;color:var(--muted);">over by <strong style="color:var(--rose);">'+$f(Math.abs(room))+'</strong> — earn more to recover</span>'
+          +'</div>';
+      }
+    };
+
+    tierTracker.style.display = 'block';
+    tierTracker.innerHTML = '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px;">📊 Savings tracker — based on income logged so far</div>'
+      + savedSoFar
+      + makeRow('#a78bfa','🌟','Best (80%)',   roomBest,   false)
+      + makeRow('#60a5fa','✨','Better (60%)', roomBetter, false)
+      + makeRow('#3dd6a3','✅','Good (50%)',   roomGood,   true);
+  } else if(tierTracker) {
+    tierTracker.style.display = 'none';
+  }
+
+  // Merchant summary
+  renderMerchantSummary();
+  // Pie chart
+  renderPie();
+
+  // P&L
+  document.getElementById('plPanel').innerHTML = `
+    <div class="pl-row"><span class="pl-label">💰 Total Income</span><span class="pl-val" style="color:var(--mint)">${$f(inc)}</span></div>
+    <div class="pl-row"><span class="pl-label">✅ Needs &amp; Bills (NCSA, insurance, phone, gas)</span><span class="pl-val" style="color:var(--sky)">− ${$f(needsTotal())}</span></div>
+    <div class="pl-row"><span class="pl-label">🎉 Wants (food, shopping, personal)</span><span class="pl-val" style="color:var(--rose)">− ${$f(wantsTotal())}</span></div>
+    <div class="pl-net-wrap ${isProfit?'pl-net-profit':'pl-net-loss'}">
+      <span style="font-size:15px;font-weight:800">${isProfit?'✅ Net Surplus':'⚠️ Net Deficit'}</span>
+      <span style="font-family:'Playfair Display',serif;font-size:26px;color:${isProfit?'var(--green)':'var(--red)'}">${isProfit?'+':'−'}${$f(net)}</span>
+    </div>`;
+}
+
+// ══════════════════════════════════════════
+// PIE CHART
+// ══════════════════════════════════════════
+function renderPie() {
+  const byCat = spendByCategory();
+  const total = Object.values(byCat).reduce((a,b)=>a+b,0);
+  if(total===0){ document.getElementById('pieChart').innerHTML=''; document.getElementById('pieLegend').innerHTML='<div style="color:var(--muted);font-size:13px">No spending yet</div>'; return; }
+  const sorted = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const cx=90,cy=90,r=78,inner=42;
+  let angle=-Math.PI/2, paths='';
+  sorted.forEach(([cat,amt])=>{
+    const slice=amt/total*2*Math.PI;
+    const x1=cx+r*Math.cos(angle), y1=cy+r*Math.sin(angle);
+    const x2=cx+r*Math.cos(angle+slice), y2=cy+r*Math.sin(angle+slice);
+    const xi1=cx+inner*Math.cos(angle), yi1=cy+inner*Math.sin(angle);
+    const xi2=cx+inner*Math.cos(angle+slice), yi2=cy+inner*Math.sin(angle+slice);
+    const large=slice>Math.PI?1:0;
+    const col=CAT_COLORS[cat]||'#888';
+    paths+=`<path d="M${xi1} ${yi1} L${x1} ${y1} A${r} ${r} 0 ${large} 1 ${x2} ${y2} L${xi2} ${yi2} A${inner} ${inner} 0 ${large} 0 ${xi1} ${yi1}" fill="${col}" opacity=".9"/>`;
+    angle+=slice;
+  });
+  document.getElementById('pieChart').innerHTML=paths;
+  document.getElementById('pieLegend').innerHTML=sorted.map(([cat,amt])=>`
+    <div class="pie-leg-row">
+      <div class="pie-dot" style="background:${CAT_COLORS[cat]||'#888'}"></div>
+      <span class="pie-lbl">${CAT_LABELS[cat]||cat}</span>
+      <span class="pie-amt" style="color:${CAT_COLORS[cat]||'#fff'}">${$f(amt)}</span>
+      <span class="pie-pct">${Math.round(amt/total*100)}%</span>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// INCOME VIEW
+// ══════════════════════════════════════════
+function checkIncomeDupe(key, idx, inputEl) {
+  var amt = parseFloat(inputEl.value)||0;
+  if(!amt) return;
+  var inc = getM().income;
+  var slots = inc[key]||[];
+  // Check if any OTHER slot in the same section has the same amount
+  var dupe = slots.some(function(s,i){ return i!==idx && Math.abs(s.amt-amt)<0.01 && s.amt>0; });
+  var warnEl = document.getElementById('dupe_'+key+'_'+idx);
+  if(warnEl) warnEl.style.display = dupe ? 'inline' : 'none';
+}
+function clearIncomeDupeWarn(inputEl) {
+  // clear on focus so it does not distract
+}
+
+function renderIncomeView() {
+  const inc = getM().income;
+  ['bigJuds','whitePine','deposits','other','interest'].forEach(key=>{
+    const panelMap={bigJuds:'incBigJuds',whitePine:'incWhitePine',deposits:'incDeposits',other:'incOther',interest:'incInterest'};
+    const totMap={bigJuds:'totBigJuds',whitePine:'totWhitePine',deposits:'totDeposits',other:'totOther',interest:'totInterest'};
+    const panelEl = document.getElementById(panelMap[key]);
+    if(!panelEl) return;
+    panelEl.innerHTML = inc[key].map((slot,i)=>`
+      <div class="inc-slot">
+        <input class="inc-input" placeholder="e.g. Tips — Fri Mar 7" value="${slot.label||''}" oninput="updateSlot('${key}',${i},'label',this.value)">
+        <input class="inc-num" type="number" step="0.01" placeholder="0.00" value="${slot.amt||''}"
+          oninput="updateSlot('${key}',${i},'amt',this.value);checkIncomeDupe('${key}',${i},this)">
+        <span id="dupe_${key}_${i}" style="display:none;font-size:10px;color:var(--gold);padding:2px 5px;">⚠ duplicate?</span>
+        <button class="btn btn-sm" style="background:var(--border);color:var(--muted);padding:4px 8px;" onclick="removeSlot('${key}',${i})">✕</button>
+      </div>`).join('');
+    document.getElementById(totMap[key]).textContent = $f(slotTotal(inc[key]));
+  });
+  document.getElementById('incGrandTotal').textContent = $f(totalIncome());
+}
+
+function updateSlot(key,i,field,val) {
+  const inc = getM().income;
+  if(field==='amt') inc[key][i].amt = parseFloat(val)||0;
+  else inc[key][i].label = val;
+  saveDB();
+  document.getElementById({bigJuds:'totBigJuds',whitePine:'totWhitePine',deposits:'totDeposits',other:'totOther',interest:'totInterest'}[key]).textContent=$f(slotTotal(inc[key]||[]));
+  document.getElementById('incGrandTotal').textContent=$f(totalIncome());
+  if(currentView==='overview') renderOverview();
+}
+
+function addSlot(key) {
+  getM().income[key].push({id:'s'+(++DB.nextId),label:'',amt:0});
+  saveDB();
+  renderIncomeView();
+}
+
+function removeSlot(key,i) {
+  if(getM().income[key].length<=1) return;
+  getM().income[key].splice(i,1);
+  saveDB();
+  renderIncomeView();
+}
+
+// Paste scanner
+function dayLabel(dateStr) {
+  if(!dateStr) return '';
+  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var d=new Date(dateStr+'T12:00:00');
+  return days[d.getDay()];
+}
+
+// ── Smart category guesser ──
+function guessCategory(desc) {
+  var d = desc.toUpperCase();
+  if(/CHEVRON|SHELL|EXXON|MOBIL|MAVERICK|SINCLAIR|PHILLIPS|ARCO|LOVE|PILOT|FLYING J|GAS|FUEL/.test(d)) return 'gas';
+  if(/GROCERY|BROULIM|SMITHS|WALMART|FRED MEYER|WINCO|ALBERTSON|KROGER|SAFEWAY|WHOLE FOODS|COSTCO|SAM.S CLUB/.test(d)) return 'groceries_spend';
+  if(/MCDONALD|DUTCH BROS|STARBUCKS|JAMBA|PRETZEL|CHICK.FIL|SUBWAY|PANDA|PIZZA|TACO|BURGER|WENDYS|SONIC|DAIRY QUEEN|DOMINO|CAFE|COFFEE|JUICE|SMOOTHIE|SWIG|CRUMBL|DONUT|BAKERY|RESTAURANT|GRILL|DINER|SUSHI|THAI|CHINESE|MEXICAN/.test(d)) return 'food_fun';
+  if(/ULTA|SEPHORA|SALON|SPA|NAIL|BEAUTY|BATH.*BODY|MASSAGE/.test(d)) return 'personal';
+  if(/TARGET|AMAZON|EBAY|ETSY|SHEIN|FOREVER 21|H&M|OLD NAVY|GAP|ROSS|MARSHALLS|TJ MAXX|NORDSTROM|MACYS|KOHLS|HOLLISTER|AMERICAN EAGLE|PACSUN|ZARA|CLOTHING|BOUTIQUE|GNC|VITAMIN/.test(d)) return 'shopping';
+  if(/AUTOZONE|OREILLY|NAPA|JIFFY LUBE|OIL CHANGE|TIRE|MECHANIC|MIDAS|FIRESTONE/.test(d)) return 'car_maint';
+  if(/DAVE.S JUBILEE|JUBILEE/.test(d)) return 'groceries_spend';
+  if(/TRANSFER TO|TRANSFER FROM.*TO.*3423|NCSA/.test(d)) return 'bill_ncsa';
+  return 'review';
+}
+
+// ── Parse bank format: merchant / Pending / Date / $charge$balance ──
+function parsePaste() {
+  var text = document.getElementById('pasteArea').value.trim();
+  if(!text){ document.getElementById('parsedResults').innerHTML='<span style="color:var(--muted)">Paste your bank transactions above first.</span>'; return; }
+
+  var lines = text.split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l.length > 0; });
+  var found = [];
+  var monthNames = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+  var yr = new Date().getFullYear();
+
+  var i = 0;
+  while(i < lines.length) {
+    var merchant = lines[i];
+
+    // Skip if this line looks like a date, amount, or "Pending"
+    if(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d/.test(merchant) ||
+       /^\$[\d,]+\.\d{2}/.test(merchant) ||
+       /^Pending$/i.test(merchant) ||
+       /^[+-]?\$[\d,]+\.\d{2}/.test(merchant)) { i++; continue; }
+
+    // Look ahead for Pending (optional), date, and amount line
+    var j = i + 1;
+    if(j < lines.length && /^Pending$/i.test(lines[j])) j++; // skip Pending
+
+    // Expect a date line: "Mar 8" or "Mar 8 2026"
+    var dateStr = today();
+    if(j < lines.length && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d/.test(lines[j])) {
+      var dp = lines[j].match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})/);
+      if(dp) {
+        var mo = monthNames[dp[1]];
+        dateStr = yr+'-'+String(mo).padStart(2,'0')+'-'+String(parseInt(dp[2])).padStart(2,'0');
+      }
+      j++;
+    }
+
+    // Expect amount line: "$12.43$5.69" or "+$20.00$149.77"
+    if(j < lines.length) {
+      var amtLine = lines[j];
+      // Check for income/transfer (starts with +)
+      var isIncome = /^\+\$/.test(amtLine);
+      // Extract first dollar amount only (charge), second is running balance — ignore it
+      var amtMatch = isIncome ? null : amtLine.match(/^\$?([\d,]+\.\d{2})/);
+      var incomeMatch = isIncome ? amtLine.match(/^\+\$?([\d,]+\.\d{2})/) : null;
+
+      // Extract location from LOC: tag before stripping
+      var locMatch = merchant.match(/LOC:\s*([^,]+(?:,\s*[A-Z]{2})?)/i);
+      var location = '';
+      if(locMatch) {
+        // Clean up: "ASHTON ID" or "ASHTON, ID" → "Ashton, ID"
+        var rawLoc = locMatch[1].trim();
+        // Normalize "CITY ST" → "City, ST"
+        var locParts = rawLoc.match(/^(.+?)\s+([A-Z]{2})$/);
+        if(locParts) {
+          location = locParts[1].charAt(0).toUpperCase()+locParts[1].slice(1).toLowerCase()+', '+locParts[2];
+        } else {
+          location = rawLoc.charAt(0).toUpperCase()+rawLoc.slice(1).toLowerCase();
+        }
+      }
+
+      // Clean merchant display name
+      var cleanDesc = merchant
+        .replace(/DBT CRD\s+\d+\s+\d+\s+/i,'')
+        .replace(/\s+LOC:.*$/i,'')
+        .replace(/\s+ID\d+.*/,'')
+        .replace(/\s+C#.*/,'')
+        .replace(/^PRI\s+/i,'')
+        .replace(/^PY\s+/i,'')
+        .replace(/\s+F\d{4,}.*/,'')
+        .replace(/\s+#\d+.*/,'')
+        .replace(/\s{2,}/g,' ')
+        .trim();
+      if(cleanDesc.length === 0) cleanDesc = merchant.trim().slice(0,60);
+
+      if(amtMatch && !isIncome) {
+        var amt = parseFloat(amtMatch[1].replace(/,/g,''));
+        if(amt > 0.25) {
+          found.push({merchant: merchant.trim(), desc: cleanDesc, location: location, date: dateStr, amt: amt, type:'spend', rawLine: merchant.trim()});
+        }
+        i = j + 1; continue;
+      } else if(isIncome && incomeMatch) {
+        var incAmt = parseFloat(incomeMatch[1].replace(/,/g,''));
+        if(incAmt > 0.01) {
+          var incType = /INTEREST|DIVID/i.test(merchant) ? 'interest'
+            : /DEPOSIT/i.test(merchant) ? 'deposit'
+            : 'transfer_in';
+          found.push({merchant: merchant.trim(), desc: cleanDesc, location: location, date: dateStr, amt: incAmt, type: incType, rawLine: merchant.trim()});
+        }
+        i = j + 1; continue;
+      }
+    }
+    i++;
+  }
+
+  var resultsEl = document.getElementById('parsedResults');
+  if(!found.length) {
+    resultsEl.innerHTML = '<span style="color:var(--rose)">Nothing found. Make sure you copied the full transaction text from your bank app.</span>';
+    return;
+  }
+
+  // Store found list for addParsedItem to reference
+  window._parsedFound = found;
+
+  var catOptions = function(selected) {
+    var cats = [
+      ['gas','⛽ Gas'],['food_fun','🥤 Food & Drinks'],['groceries_spend','🛒 Groceries'],
+      ['shopping','🛍 Shopping'],['personal_need','💅 Personal — Necessary'],['personal_want','💅 Personal — Unnecessary'],
+      ['shopping_need','🛍 Shopping — Necessary'],['shopping_want','🛍 Shopping — Unnecessary'],
+      ['clothing_need','👗 Clothing — Necessary'],['clothing_want','👗 Clothing — Unnecessary'],
+      ['personal','💅 Personal (unspecified)'],['car_maint','🔧 Car Maintenance'],
+      ['car_tires','🛞 Car Tires'],['rent','🏠 Rent'],['bill_ncsa','🏠 NCSA Transfer'],
+      ['bill_ins','🚗 Insurance Transfer'],['bill_phone','📱 Phone Transfer'],
+      ['review','❓ Needs Review'],['other','📌 Other']
+    ];
+    return cats.map(function(c){ return '<option value="'+c[0]+'"'+(c[0]===selected?' selected':'')+'>'+c[1]+'</option>'; }).join('');
+  };
+
+  var dupCount = 0; var incomeCount = 0;
+  var rows = found.map(function(f, idx) {
+    var isIncomeLine = f.type === 'deposit' || f.type === 'transfer_in' || f.type === 'interest';
+    var isDup = !isIncomeLine && getM().spending.some(function(x){ return Math.abs(x.amt-f.amt)<0.01 && x.date===f.date; });
+    if(isDup) dupCount++;
+    if(isIncomeLine) incomeCount++;
+    var guess = guessCategory(f.merchant);
+    var dateLabel = f.date ? f.date.slice(5)+'<br><span style="font-size:10px;color:var(--muted);font-weight:400;">'+dayLabel(f.date)+'</span>' : '';
+    var rawSafe = (f.rawLine||f.merchant||'').replace(/"/g,'&quot;').replace(/'/g,"&#39;");
+
+    // ── Income/deposit row ──
+    if(isIncomeLine) {
+      var incLabel = f.type==='interest' ? '🏦 Interest' : f.type==='deposit' ? '🏦 Deposit' : '↙ Transfer In';
+      var incColor = f.type==='interest' ? 'var(--mint)' : '#60a5fa';
+      // Auto-log interest to income tab
+      if(f.type==='interest') {
+        var mData = getM();
+        if(!mData.income.interest) mData.income.interest=[];
+        var alreadyLogged = mData.income.interest.some(function(s){ return s.amt>0 && Math.abs(s.amt-f.amt)<0.01; });
+        if(!alreadyLogged) {
+          var emptySlot = mData.income.interest.find(function(s){ return !s.amt||s.amt===0; });
+          if(emptySlot) { emptySlot.amt=f.amt; emptySlot.label='Bank Interest '+f.date; }
+          else mData.income.interest.push({id:'int_auto_'+Date.now(), label:'Bank Interest '+f.date, amt:f.amt});
+          saveDB();
+        }
+        return '<div id="pr_'+idx+'" style="padding:9px 0;border-bottom:1px solid var(--border);background:rgba(61,214,163,.04);border-radius:6px;margin:2px 0;">'
+          + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+          + '<span style="font-size:11px;color:var(--muted);width:45px;flex-shrink:0;">'+dateLabel+'</span>'
+          + '<span style="font-size:10px;background:rgba(61,214,163,.15);color:var(--mint);padding:2px 7px;border-radius:8px;flex-shrink:0;">🏦 Interest</span>'
+          + '<span style="flex:1;font-size:13px;color:var(--text);font-weight:600;">'+f.desc+'</span>'
+          + '<span style="font-weight:700;color:var(--mint);font-size:14px;flex-shrink:0;">+$'+f.amt.toFixed(2)+'</span>'
+          + '<span style="background:rgba(61,214,163,.2);color:var(--mint);border:1px solid var(--mint);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;">✓ Auto-logged to Income</span>'
+          + '</div>'
+          + '<div style="font-size:11px;color:var(--muted);margin-top:3px;padding-left:53px;">Automatically added to your Interest income for this month.</div>'
+          + '</div>';
+      }
+      return '<div id="pr_'+idx+'" style="padding:9px 0;border-bottom:1px solid var(--border);background:rgba(96,165,250,.04);border-radius:6px;margin:2px 0;">'
+        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+        + '<span style="font-size:11px;color:var(--muted);width:45px;flex-shrink:0;">'+dateLabel+'</span>'
+        + '<span style="font-size:10px;background:rgba(96,165,250,.15);color:'+incColor+';padding:2px 7px;border-radius:8px;flex-shrink:0;">'+incLabel+'</span>'
+        + '<span style="flex:1;font-size:13px;color:var(--text);font-weight:600;">'+f.desc+'</span>'
+        + '<span style="font-weight:700;color:'+incColor+';font-size:14px;flex-shrink:0;">+$'+f.amt.toFixed(2)+'</span>'
+        + '<button onclick="confirmIncomeLogged('+idx+')" id="prconfirm_'+idx+'" style="background:rgba(96,165,250,.15);color:'+incColor+';border:1px solid '+incColor+';border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:sans-serif;flex-shrink:0;">✓ Logged in Income</button>'
+        + '</div>'
+        + '<div style="font-size:11px;color:var(--muted);margin-top:3px;padding-left:53px;">Deposit or transfer in — confirm you have logged this in the Income tab, or go log it first.</div>'
+        + '</div>';
+    }
+
+    // ── Duplicate spend row ──
+    if(isDup) {
+      return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);opacity:.45;flex-wrap:wrap;">'
+        + '<span style="font-size:11px;color:var(--muted);width:45px;flex-shrink:0;">'+dateLabel+'</span>'
+        + '<span style="flex:1;font-size:13px;color:var(--muted);">'+f.desc+'</span>'
+        + '<span style="color:var(--muted);font-weight:700;font-size:13px;">$'+f.amt.toFixed(2)+'</span>'
+        + '<span style="font-size:10px;background:#2a2a2a;color:var(--muted);padding:2px 8px;border-radius:8px;flex-shrink:0;">already added</span>'
+        + '</div>';
+    }
+
+    // ── Charge row ──
+    var needsSplit = (['personal','shopping','personal_need','personal_want','shopping_need','shopping_want','clothing_need','clothing_want'].indexOf(guess) >= 0);
+    var isCarMaint = (guess === 'car_maint');
+    return '<div id="pr_'+idx+'" style="padding:10px 0;border-bottom:1px solid var(--border);">'
+      + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+      + '<span style="font-size:11px;color:var(--muted);width:45px;flex-shrink:0;">'+dateLabel+'</span>'
+      + '<div style="flex:1;min-width:120px;">'
+      + '<input value="'+f.desc.replace(/"/g,'&quot;').replace(/'/g,'&#39;')+'" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:13px;font-weight:600;color:var(--text);font-family:sans-serif;box-sizing:border-box;" id="prdesc_'+idx+'">'
+      + (f.location ? '<div style="font-size:10px;color:var(--muted);margin-top:2px;padding-left:2px;">📍 '+f.location+'</div>' : '')
+      + '</div>'
+      + '<span style="font-weight:700;color:var(--rose);font-size:14px;flex-shrink:0;">$'+f.amt.toFixed(2)+'</span>'
+      + '</div>'
+      + '<div style="display:flex;align-items:center;gap:8px;margin-top:5px;padding-left:53px;flex-wrap:wrap;">'
+      + '<select onchange="onParsedCatChange('+idx+',this.value)" style="flex:1;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;color:var(--text);font-family:sans-serif;" id="prcat_'+idx+'">' + catOptions(guess) + '</select>'
+      + '<button onclick="addParsedItem('+idx+')" style="background:var(--mint);color:#0f0f14;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:sans-serif;flex-shrink:0;">+ Add</button>'
+      + (needsSplit ? '<button onclick="toggleSplit('+idx+','+f.amt+')" style="background:rgba(180,120,255,.15);color:#c084fc;border:1px solid #c084fc;border-radius:8px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:sans-serif;flex-shrink:0;">✂ Split</button>' : '')
+      + '</div>'
+      + '<div id="prnote_'+idx+'" style="padding-left:53px;margin-top:5px;display:'+(isCarMaint?'block':'none')+'">'
+      + '<input placeholder="Detail required: e.g. oil change, wiper blades, air freshener…" id="prnoteVal_'+idx+'" style="width:100%;background:var(--card2);border:1px solid #f59e0b;border-radius:7px;padding:5px 8px;font-size:12px;color:var(--text);font-family:sans-serif;box-sizing:border-box;">'
+      + '</div>'
+      + '<div id="prsplit_'+idx+'" style="display:none;padding-left:53px;margin-top:8px;background:rgba(192,132,252,.06);border-radius:8px;padding:10px 12px 10px 53px;">'
+      + '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#c084fc;margin-bottom:8px;">✂ Split $'+f.amt.toFixed(2)+' into two entries</div>'
+      + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">'
+      + '<span style="font-size:12px;color:var(--muted);flex-shrink:0;">Part 1:</span>'
+      + '<input id="prs1amt_'+idx+'" type="number" step="0.01" placeholder="Amount" style="width:80px;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--text);font-family:sans-serif;" oninput="splitAutoFill('+idx+','+f.amt+')">'
+      + '<select id="prs1cat_'+idx+'" style="flex:1;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--text);font-family:sans-serif;">' + catOptions(guess) + '</select>'
+      + '</div>'
+      + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">'
+      + '<span style="font-size:12px;color:var(--muted);flex-shrink:0;">Part 2:</span>'
+      + '<input id="prs2amt_'+idx+'" type="number" step="0.01" placeholder="Auto-fills" style="width:80px;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--muted);font-family:sans-serif;" readonly>'
+      + '<select id="prs2cat_'+idx+'" style="flex:1;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--text);font-family:sans-serif;">' + catOptions(guess==='personal'?'review':'personal') + '</select>'
+      + '</div>'
+      + '<button onclick="addSplitItems('+idx+','+f.amt+')" style="background:#c084fc;color:#0f0f14;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:sans-serif;">+ Add Both</button>'
+      + '<button onclick="cancelSplit('+idx+')" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:sans-serif;color:var(--muted);margin-left:6px;">Cancel</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  var spendCount = found.filter(function(f){ return f.type==='spend'; }).length;
+  var newCount = spendCount - dupCount;
+  var summary = '<div style="margin-bottom:12px;font-size:13px;line-height:1.8;">'
+    + '<span style="color:var(--mint);font-weight:700;">'+spendCount+' charges</span>'
+    + (dupCount ? ', <span style="color:var(--muted)">'+dupCount+' already added</span>, <strong style="color:var(--mint)">'+newCount+' new</strong>' : '')
+    + (incomeCount ? ' &nbsp;·&nbsp; <span style="color:#60a5fa;font-weight:700;">'+incomeCount+' income/deposit line'+(incomeCount>1?'s':'')+' — confirm logged ↓</span>' : '')
+    + '<br><span style="color:var(--muted);font-size:11px;">Charges: review category and tap <strong style="color:var(--text)">+ Add</strong>. Income lines: confirm you logged them in the Income tab.</span>'
+    + '</div>';
+  resultsEl.innerHTML = summary + rows;
+}
+
+function addParsedItem(i) {
+  var found = window._parsedFound;
+  if(!found || !found[i]) return;
+  var f    = found[i];
+  var desc = document.getElementById('prdesc_'+i).value.trim() || f.desc || 'Bank charge';
+  var cat  = document.getElementById('prcat_'+i).value;
+  var m    = getM();
+
+  // Car maint requires note
+  if(cat === 'car_maint') {
+    var noteEl = document.getElementById('prnoteVal_'+i);
+    var noteVal = noteEl ? noteEl.value.trim() : '';
+    if(!noteVal) { alert('Please add a detail note for car maintenance (e.g. oil change, wiper blades).'); if(noteEl) noteEl.focus(); return; }
+    desc = noteVal; // use the detail as the description
+  }
+
+  // Bill duplicate check
+  var billGroups4={bill_ncsa:['bill_ncsa','ncsa'],bill_ins:['bill_ins','insurance'],bill_phone:['bill_phone','phone']};
+  var grp4=billGroups4[cat];
+  if(grp4 && m.spending.some(function(x){ return grp4.indexOf(x.cat)>=0; })) {
+    alert(CAT_LABELS[cat]+' is already logged this month.'); return;
+  }
+  // Exact date+amount duplicate check
+  if(m.spending.some(function(x){ return Math.abs(x.amt-f.amt)<0.01 && x.date===f.date; })) {
+    if(!confirm('A $'+f.amt.toFixed(2)+' charge on '+f.date+' is already in spending. Add anyway?')) return;
+  }
+  m.spending.push({id:++DB.nextId, date:f.date||today(), name:desc, merchant:f.merchant||desc, location:f.location||'', rawLine:f.rawLine||'', cat:cat, amt:f.amt, cash:false});
+  saveDB();
+  var row = document.getElementById('pr_'+i);
+  if(row) row.style.cssText='padding:6px 0;border-bottom:1px solid var(--border);';
+  if(row) row.innerHTML = '<span style="color:var(--mint);font-size:12px;display:flex;align-items:center;gap:6px;">✓ <strong>'+desc+'</strong> — $'+f.amt.toFixed(2)+' added</span>';
+  renderSpending(); renderNeedsQuickLog(); renderOverview();
+}
+
+// Show/hide note field and split UI when category changes
+function onParsedCatChange(idx, val) {
+  var noteDiv = document.getElementById('prnote_'+idx);
+  var splitDiv = document.getElementById('prsplit_'+idx);
+  if(noteDiv) noteDiv.style.display = (val==='car_maint') ? 'block' : 'none';
+  // hide split if cat changes away from splittable
+  if(splitDiv && splitDiv.style.display==='block' && ['personal','shopping','personal_need','personal_want','shopping_need','shopping_want','clothing_need','clothing_want'].indexOf(val)<0) {
+    splitDiv.style.display='none';
+  }
+}
+
+function toggleSplit(idx, totalAmt) {
+  var div = document.getElementById('prsplit_'+idx);
+  if(!div) return;
+  div.style.display = div.style.display==='none' ? 'block' : 'none';
+}
+
+function cancelSplit(idx) {
+  var div = document.getElementById('prsplit_'+idx);
+  if(div) div.style.display='none';
+}
+
+function splitAutoFill(idx, totalAmt) {
+  var a1 = parseFloat(document.getElementById('prs1amt_'+idx).value)||0;
+  var rem = Math.max(0, totalAmt - a1);
+  var el2 = document.getElementById('prs2amt_'+idx);
+  if(el2) el2.value = rem > 0 ? rem.toFixed(2) : '';
+}
+
+function addSplitItems(idx, totalAmt) {
+  var found = window._parsedFound;
+  if(!found || !found[idx]) return;
+  var f = found[idx];
+  var desc = document.getElementById('prdesc_'+idx).value.trim() || f.desc || 'Bank charge';
+  var a1 = parseFloat(document.getElementById('prs1amt_'+idx).value)||0;
+  var a2 = parseFloat(document.getElementById('prs2amt_'+idx).value)||0;
+  var c1 = document.getElementById('prs1cat_'+idx).value;
+  var c2 = document.getElementById('prs2cat_'+idx).value;
+  if(a1<=0||a2<=0){ alert('Enter amounts for both parts.'); return; }
+  if(Math.abs(a1+a2-totalAmt)>0.02){ alert('Parts must add up to $'+totalAmt.toFixed(2)+'.'); return; }
+  var m = getM();
+  var dateVal = f.date||today();
+  m.spending.push({id:++DB.nextId, date:dateVal, name:desc+' (part 1)', merchant:f.merchant||desc, location:f.location||'', rawLine:f.rawLine||'', cat:c1, amt:a1, cash:false});
+  m.spending.push({id:++DB.nextId, date:dateVal, name:desc+' (part 2)', merchant:f.merchant||desc, location:f.location||'', rawLine:f.rawLine||'', cat:c2, amt:a2, cash:false});
+  saveDB();
+  var row = document.getElementById('pr_'+idx);
+  if(row) { row.style.cssText='padding:6px 0;border-bottom:1px solid var(--border);'; row.innerHTML='<span style="color:#c084fc;font-size:12px;display:flex;align-items:center;gap:6px;">✂ Split added — <strong>'+desc+'</strong> $'+a1.toFixed(2)+' + $'+a2.toFixed(2)+'</span>'; }
+  renderSpending(); renderNeedsQuickLog(); renderOverview();
+}
+
+function confirmIncomeLogged(idx) {
+  var btn = document.getElementById('prconfirm_'+idx);
+  var row = document.getElementById('pr_'+idx);
+  if(btn) { btn.style.background='rgba(61,214,163,.2)'; btn.style.color='var(--mint)'; btn.style.borderColor='var(--mint)'; btn.textContent='✓ Confirmed'; btn.disabled=true; }
+  if(row) row.style.opacity='0.5';
+}
+
+function showRawModal(raw) {
+  var existing = document.getElementById('rawModal');
+  if(existing) existing.remove();
+  var m = document.createElement('div');
+  m.id = 'rawModal';
+  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;';
+  m.innerHTML = '<div style="background:#1e1e2e;border:1px solid var(--border);border-radius:14px;padding:22px 24px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.7);">'
+    + '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px;">Raw Bank Line</div>'
+    + '<div style="font-size:13px;color:var(--text);background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;line-height:1.7;word-break:break-all;margin-bottom:14px;">'+raw+'</div>'
+    + '<div style="font-size:11px;color:var(--muted);margin-bottom:14px;">If you see a phone number or unfamiliar charge, call to verify. Tap outside to close.</div>'
+    + '<button onclick="document.getElementById(&quot;rawModal&quot;).remove()" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;font-family:sans-serif;">Close</button>'
+    + '</div>';
+  m.onclick = function(e){ if(e.target===m) m.remove(); };
+  document.body.appendChild(m);
+}
+
+function checkSpendDupe() {
+  var merchant = (document.getElementById('spMerchant').value||'').trim().toLowerCase();
+  var amt = parseFloat(document.getElementById('spAmt').value)||0;
+  var warn = document.getElementById('spendDupeWarn');
+  if(!warn) return;
+  if(!amt || !merchant) { warn.style.display='none'; return; }
+  var spending = getM().spending;
+  // Check same merchant+amount OR same amount within last 2 days
+  var today2 = today();
+  var yesterday2 = new Date(); yesterday2.setDate(yesterday2.getDate()-1);
+  var yStr = yesterday2.toISOString().slice(0,10);
+  var dupe = spending.some(function(x){
+    var xMerch = (x.merchant||x.name||'').toLowerCase();
+    var sameAmt = Math.abs(x.amt-amt)<0.01;
+    var sameMerch = xMerch && merchant && xMerch.includes(merchant.slice(0,6));
+    var recent = x.date===today2 || x.date===yStr;
+    return sameAmt && (sameMerch || recent);
+  });
+  warn.style.display = dupe ? 'block' : 'none';
+}
+
+function renderSpendingTierTracker() {
+  var el = document.getElementById('spendingTierTracker');
+  if(!el) return;
+  var t = calcTiers();
+  if(!t || t.inc <= 0) {
+    el.style.display='block';
+    el.innerHTML='<div style="font-size:12px;color:var(--muted);">💡 <strong>Savings Tracker</strong> — log income in the Income tab to see how much you can spend and still hit your savings goal.</div>';
+    return;
+  }
+
+  var maxSpendBest   = t.inc * 0.20;
+  var maxSpendBetter = t.inc * 0.40;
+  var maxSpendGood   = t.inc * 0.50;
+  var roomBest   = maxSpendBest   - t.spend;
+  var roomBetter = maxSpendBetter - t.spend;
+  var roomGood   = maxSpendGood   - t.spend;
+  var pct = (t.savePct * 100).toFixed(0);
+
+  // Check which bills are still unpaid
+  var g = getGoals();
+  var spending = getM().spending;
+  var unpaid = [];
+  if(!spending.some(function(x){ return x.cat==='bill_ncsa'||x.cat==='ncsa'; }))
+    unpaid.push({ label:'NCSA', amt: g.ncsa || 200.00 });
+  if(!spending.some(function(x){ return x.cat==='bill_ins'||x.cat==='insurance'; }))
+    unpaid.push({ label:'Car Ins', amt: g.insurance || 53.62 });
+  if(!spending.some(function(x){ return x.cat==='bill_phone'||x.cat==='phone'; }))
+    unpaid.push({ label:'Phone', amt: g.phone || 18.17 });
+  var unpaidTotal = unpaid.reduce(function(s,b){ return s+b.amt; }, 0);
+
+  var savedSoFar = '<div style="padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:8px;">'
+    + '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">'
+    + '<span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);">💰 Wealth held onto this month</span>'
+    + '<span style="font-family:Playfair Display,serif;font-size:18px;font-weight:700;color:var(--mint);">'+$f(t.saved)+'</span>'
+    + '<span style="color:var(--muted);font-size:12px;">('+pct+'% of '+$f(t.inc)+' earned)</span>'
+    + '</div>'
+    + (unpaid.length > 0
+      ? '<div style="margin-top:5px;font-size:11px;color:var(--gold);line-height:1.6;">'
+        + '⚠️ Still unpaid: '
+        + unpaid.map(function(b){ return '<strong>'+b.label+'</strong> ('+$f(b.amt)+')'; }).join(' · ')
+        + ' = <strong>'+$f(unpaidTotal)+'</strong> coming out soon'
+        + '</div>'
+      : '')
+    + '</div>';
+
+  var makeRow = function(color, icon, label, room, last) {
+    var border = last ? '' : 'border-bottom:1px solid var(--border);';
+    // room already reflects actual spending; unpaid bills are a heads-up, not subtracted again
+    if(room >= 0) {
+      var adjRoom = room - unpaidTotal;
+      var txt = adjRoom >= 0
+        ? 'spend up to <strong style="color:'+color+'">'+$f(adjRoom)+'</strong> more'
+        : 'bills will use this up — <strong style="color:var(--rose)">over by '+$f(Math.abs(adjRoom))+'</strong> once paid';
+      return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;'+border+'">'
+        +'<span style="color:'+color+';font-weight:700;font-size:12px;">'+icon+' '+label+'</span>'
+        +'<span style="font-size:12px;color:var(--text);">'+txt+'</span>'
+        +'</div>';
+    } else {
+      return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;'+border+'">'
+        +'<span style="color:'+color+';font-weight:700;font-size:12px;">'+icon+' '+label+'</span>'
+        +'<span style="font-size:12px;color:var(--muted);">over by <strong style="color:var(--rose)">'+$f(Math.abs(room))+'</strong></span>'
+        +'</div>';
+    }
+  };
+
+  el.style.display = 'block';
+  el.innerHTML = savedSoFar
+    + makeRow('#a78bfa','🌟','Best (save 80%)',   roomBest,   false)
+    + makeRow('#60a5fa','✨','Better (save 60%)', roomBetter, false)
+    + makeRow('#3dd6a3','✅','Good (save 50%)',   roomGood,   true);
+}
+
+function toggleCarMaintNote() {
+  var cat = document.getElementById('spCat').value;
+  var row = document.getElementById('carMaintNoteRow');
+  if(row) row.style.display = (cat==='car_maint') ? 'block' : 'none';
+}
+
+// ══════════════════════════════════════════
+// SPENDING VIEW
+// ══════════════════════════════════════════
+function renderSpending() {
+  renderSpendingTierTracker();
+  const items = getM().spending.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  let rows='';
+  items.forEach(x=>{
+    if(spendFilter==='needs' && !NEEDS_CATS.includes(x.cat)) return;
+    if(spendFilter==='wants' && !WANTS_CATS.includes(x.cat)) return;
+    if(spendFilter==='cash' && !x.cash) return;
+    if(['gas','food_fun','shopping','review'].includes(spendFilter) && x.cat!==spendFilter) return;
+    const isNeed=NEEDS_CATS.includes(x.cat);
+    const isReview = x.cat==='review';
+    const override = x.needOverride; // 'need', 'want', 'reimburse', or undefined
+    const displayNeed = override==='need' ? true : override==='want'||override==='reimburse' ? false : NEEDS_CATS.includes(x.cat);
+    const nwLabel = override==='reimburse' ? '📌 Reimburse' : override==='need'||(!override&&NEEDS_CATS.includes(x.cat)) ? '✅ Need' : '🎉 Want';
+    const nwColor = override==='reimburse' ? '#94a3b8' : displayNeed ? 'var(--mint)' : isReview ? 'var(--gold)' : 'var(--rose)';
+    const badgeCls = isReview?'review-badge'
+      :x.cat==='gas'?'gas-badge'
+      :x.cat==='personal_need'?'pneed-badge'
+      :x.cat==='personal_want'?'pwant-badge'
+      :x.cat==='shopping_need'?'sneed-badge'
+      :x.cat==='shopping_want'?'swant-badge'
+      :x.cat==='clothing_need'?'cneed-badge'
+      :x.cat==='clothing_want'?'cwant-badge'
+      :x.cat==='shopping'?'shop-badge'
+      :isNeed?'need-badge':'fun-badge';
+    const quickPick = isReview ? `
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">
+        <span style="font-size:10px;color:var(--muted);align-self:center">Was it:</span>
+        <button class="btn btn-sm" style="background:#2a1500;color:#f97316;border:1px solid #f97316;font-size:10px;padding:3px 8px;" onclick="reclassify(${x.id},'gas')">⛽ Gas</button>
+        <button class="btn btn-sm" style="background:#2a1020;color:#ff6b8a;border:1px solid #ff6b8a;font-size:10px;padding:3px 8px;" onclick="reclassify(${x.id},'food_fun')">🥤 Food/Drinks</button>
+        <button class="btn btn-sm" style="background:#1a1a30;color:#c084fc;border:1px solid #c084fc;font-size:10px;padding:3px 8px;" onclick="reclassify(${x.id},'shopping')">🛍 Shopping</button>
+        <button class="btn btn-sm" style="background:#0a1a20;color:#5db8ff;border:1px solid #5db8ff;font-size:10px;padding:3px 8px;" onclick="reclassify(${x.id},'personal')">💅 Personal</button>
+        <button class="btn btn-sm" style="background:#1a2a1a;color:#3dd6a3;border:1px solid #3dd6a3;font-size:10px;padding:3px 8px;" onclick="reclassify(${x.id},'other')">📌 Mom will reimburse</button>
+      </div>` : '';
+    const merchantDisplay = x.merchant || x.name || '';
+    const rawSafe2 = (x.rawLine||x.merchant||x.name||'').replace(/"/g,'&quot;').replace(/'/g,"&#39;");
+    rows+=`<tr style="${isReview?'background:rgba(249,115,22,.07);':''}">
+      <td style="font-size:12px;color:var(--muted);line-height:1.5">${x.date.slice(5)}<br><span style="font-size:10px;opacity:.6">${dayLabel(x.date)}</span></td>
+      <td style="font-size:12px;max-width:130px;">
+        <button onclick="showRawModal('${rawSafe2}')" title="Tap for full bank details" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;font-family:sans-serif;font-size:12px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;display:block;">${merchantDisplay}</button>
+        ${x.location?'<div style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;">📍 '+x.location+'</div>':''}
+        ${x.cash?' <span style="font-size:10px;background:#2a1a00;color:var(--gold);padding:1px 5px;border-radius:5px;">cash</span>':''}
+      </td>
+      <td style="font-weight:400;font-size:12px;color:var(--muted);">${x.name!==merchantDisplay?x.name:''}${quickPick}</td>
+      <td><span class="cat-badge ${badgeCls}">${CAT_LABELS[x.cat]||x.cat}</span></td>
+      <td style="font-family:'Playfair Display',serif;font-size:15px;color:var(--rose)">${$f(x.amt)}</td>
+      <td><button class="nw-toggle" onclick="toggleNeedWant(${x.id},this)" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;border:1px solid;cursor:pointer;font-family:sans-serif;background:transparent;color:${nwColor};border-color:${nwColor}">${nwLabel}</button></td>
+      <td><button class="btn btn-sm btn-outline" onclick="deleteSpend(${x.id})">✕</button></td>
+    </tr>`;
+  });
+  document.getElementById('spendBody').innerHTML=rows||`<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--muted)">No spending matches this filter.</td></tr>`;
+  // Update review badge count
+  const reviewCount = getM().spending.filter(x=>x.cat==='review').length;
+  const rb = document.getElementById('reviewFiltBtn');
+  if(rb) rb.innerHTML = reviewCount > 0 ? `❓ Needs Review <span style="background:var(--rose);color:#fff;border-radius:9px;padding:1px 6px;font-size:10px;margin-left:3px">${reviewCount}</span>` : '❓ Needs Review';
+  // Also show overview alert
+  const ov = document.getElementById('reviewAlert');
+  if(ov) ov.style.display = reviewCount > 0 ? 'block' : 'none';
+  if(ov && reviewCount > 0) ov.innerHTML = `⚠️ <strong>${reviewCount} transaction${reviewCount>1?'s':''}</strong> need category review — <button onclick="document.querySelector('[onclick*=spending]').click();filtSpend('review',document.getElementById('reviewFiltBtn'))" style="background:none;border:none;color:var(--gold);font-weight:700;cursor:pointer;font-size:12px;text-decoration:underline">fix them now →</button>`;
+}
+
+function filtSpend(mode,btn) {
+  spendFilter=mode;
+  document.querySelectorAll('.on-filt').forEach(b=>{b.classList.remove('on-filt');b.style.borderColor='';b.style.color='';});
+  btn.classList.add('on-filt');
+  btn.style.borderColor='var(--rose)';btn.style.color='var(--rose)';
+  renderSpending();
+}
+
+
+function toggleNeedWant(id, btn) {
+  const m = getM();
+  const item = m.spending.find(x=>x.id===id);
+  if(!item) return;
+  // Show a tiny inline picker below the button
+  const existing = document.getElementById('nwPicker_'+id);
+  if(existing) { existing.remove(); return; }
+  const picker = document.createElement('div');
+  picker.id = 'nwPicker_'+id;
+  picker.style.cssText = 'position:absolute;z-index:200;background:#1e1e2e;border:1px solid var(--border);border-radius:10px;padding:8px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:5px;min-width:160px;';
+  const opts = [
+    {cat:item.cat, label:'✅ Need', color:'var(--mint)', cats:['ncsa','insurance','phone','gas']},
+    {cat:item.cat, label:'🎉 Want', color:'var(--rose)', cats:['food_fun','shopping','personal','other']},
+    {cat:item.cat, label:'📌 Mom will reimburse', color:'#94a3b8', cats:['other']},
+  ];
+  const title = document.createElement('div');
+  title.style.cssText = 'font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:2px;';
+  title.textContent = 'This is a…';
+  picker.appendChild(title);
+  [
+    {label:'✅ Need — must pay', color:'#4a7fc1', bg:'rgba(74,127,193,.1)', action:()=>{ item.needOverride='need'; saveDB(); renderSpending(); }},
+    {label:'🎉 Want — fun spending', color:'var(--rose)', bg:'rgba(255,107,138,.1)', action:()=>{ item.needOverride='want'; saveDB(); renderSpending(); }},
+    {label:'📌 Mom will reimburse', color:'#94a3b8', bg:'rgba(148,163,184,.1)', action:()=>{ item.needOverride='reimburse'; saveDB(); renderSpending(); }},
+  ].forEach(opt => {
+    const b = document.createElement('button');
+    b.textContent = opt.label;
+    b.style.cssText = `font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;border:1px solid ${opt.color};background:${opt.bg};color:${opt.color};text-align:left;cursor:pointer;`;
+    b.onclick = () => { opt.action(); picker.remove(); };
+    picker.appendChild(b);
+  });
+  const cancel = document.createElement('button');
+  cancel.textContent = 'Cancel';
+  cancel.style.cssText = "font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;padding:4px;border:none;background:none;color:var(--muted);cursor:pointer;margin-top:2px;";
+  cancel.onclick = () => picker.remove();
+  picker.appendChild(cancel);
+  // Position near the button
+  const rect = btn.getBoundingClientRect();
+  picker.style.top = (rect.bottom + window.scrollY + 4) + 'px';
+  picker.style.left = (rect.left + window.scrollX) + 'px';
+  document.body.appendChild(picker);
+  // Close on outside click
+  setTimeout(() => document.addEventListener('click', function handler(e) {
+    if(!picker.contains(e.target) && e.target!==btn) { picker.remove(); document.removeEventListener('click',handler); }
+  }), 10);
+}
+
+
+function renderNeedsQuickLog() {
+  const el = document.getElementById('needsQuickBtns');
+  if(!el) return;
+  const spending = getM().spending;
+  const needs = [
+    {cat:'bill_ncsa',  label:'🏠 NCSA',         amt:200.00,  name:'NCSA Transfer'},
+    {cat:'bill_ins',   label:'🚗 Car Insurance', amt:53.62,   name:'Insurance Transfer'},
+    {cat:'bill_phone', label:'📱 Phone Bill',    amt:18.17,   name:'Phone Transfer'},
+  ];
+  el.innerHTML = needs.map(function(n) {
+    var billGroups3={bill_ncsa:['bill_ncsa','ncsa'],bill_ins:['bill_ins','insurance'],bill_phone:['bill_phone','phone']};
+    var grp3=billGroups3[n.cat]||[n.cat];
+    const done = spending.some(function(x){ return grp3.indexOf(x.cat)>=0; });
+    if(done) {
+      return '<div style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;background:rgba(61,214,163,.1);border:1px solid rgba(61,214,163,.3);font-size:12px;font-weight:700;color:var(--mint);">'
+        + '✓ ' + n.label + ' <span style="font-weight:400;opacity:.7">$' + n.amt.toFixed(2) + '</span></div>';
+    }
+    return '<button onclick="openBillModal(\'' + n.cat + '\',\'' + n.name + '\',' + n.amt + ')" '
+      + 'style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text);cursor:pointer;font-family:sans-serif;">'
+      + '+ ' + n.label + ' <span style="font-weight:400;color:var(--muted)">$' + n.amt.toFixed(2) + '</span></button>';
+  }).join('');
+}
+
+function openBillModal(cat, name, amt) {
+  var m = getM();
+  var billGroups2={bill_ncsa:['bill_ncsa','ncsa'],bill_ins:['bill_ins','insurance'],bill_phone:['bill_phone','phone']};
+  var group2=billGroups2[cat]||[cat];
+  if(m.spending.some(function(x){ return group2.indexOf(x.cat)>=0; })) {
+    alert(name + ' is already logged this month.');
+    return;
+  }
+  var existing = document.getElementById('billModal');
+  if(existing) existing.remove();
+  var g = getGoals();
+  var storedAmt = cat==='bill_ncsa' ? (g.ncsa||200.00) : cat==='bill_ins' ? (g.insurance||53.62) : (g.phone||18.17);
+  var overlay = document.createElement('div');
+  overlay.id = 'billModal';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;';
+  var icon = cat==='bill_ncsa'?'🏠':cat==='bill_ins'?'🚗':'📱';
+  overlay.innerHTML = '<div style="background:#1e1e2e;border:1px solid var(--border);border-radius:16px;padding:24px;max-width:360px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.7);">'
+    + '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px;">Log Monthly Bill</div>'
+    + '<div style="font-size:22px;font-weight:900;color:var(--text);margin-bottom:4px;">'+icon+' '+name+'</div>'
+    + '<div style="font-size:12px;color:var(--muted);margin-bottom:18px;">Confirm the amount transferred to the shared account, then tap Log.</div>'
+    + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">'
+    + '<span style="font-size:20px;color:var(--muted);">$</span>'
+    + '<input id="billModalAmt" type="number" step="0.01" value="'+storedAmt.toFixed(2)+'" '
+    + 'style="flex:1;background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-size:22px;font-weight:700;color:var(--text);font-family:sans-serif;text-align:right;">'
+    + '</div>'
+    + '<div style="display:flex;gap:10px;">'
+    + '<button onclick="confirmBillLog()" style="flex:1;background:var(--mint);color:#0f0f14;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:sans-serif;">✓ Log Transfer</button>'
+    + '<button onclick="document.getElementById(&quot;billModal&quot;).remove()" style="background:var(--card2);color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:sans-serif;">Cancel</button>'
+    + '</div>'
+    + '</div>';
+  window._billModalMeta = {cat:cat, name:name};
+  overlay.onclick = function(e){ if(e.target===overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
+  setTimeout(function(){ var inp=document.getElementById('billModalAmt'); if(inp){inp.focus();inp.select();} },80);
+}
+
+function confirmBillLog() {
+  var cat  = window._billModalMeta ? window._billModalMeta.cat  : '';
+  var name = window._billModalMeta ? window._billModalMeta.name : '';
+  var amtEl = document.getElementById('billModalAmt');
+  var amt = parseFloat(amtEl ? amtEl.value : 0) || 0;
+  if(!amt) { alert('Enter an amount.'); return; }
+  var m = getM();
+  var billGroups2={bill_ncsa:['bill_ncsa','ncsa'],bill_ins:['bill_ins','insurance'],bill_phone:['bill_phone','phone']};
+  var group2=billGroups2[cat]||[cat];
+  if(m.spending.some(function(x){ return group2.indexOf(x.cat)>=0; })) {
+    alert(name + ' is already logged this month.');
+    document.getElementById('billModal').remove();
+    return;
+  }
+  m.spending.push({id:++DB.nextId, date:today(), name:name, merchant:name, cat:cat, amt:amt, cash:false, needOverride:'need'});
+  saveDB();
+  var modal = document.getElementById('billModal');
+  if(modal) modal.remove();
+  renderNeedsQuickLog();
+  renderSpending();
+  renderOverview();
+}
+
+function reclassify(id, newCat) {
+  const m = getM();
+  const item = m.spending.find(x=>x.id===id);
+  if(item) { item.cat = newCat; saveDB(); renderAll(); }
+}
+
+function deleteSpend(id) {
+  const m=getM();
+  m.spending=m.spending.filter(x=>x.id!==id);
+  saveDB(); renderAll();
+}
+
+// ══════════════════════════════════════════
+// ADD SPENDING
+// ══════════════════════════════════════════
+function openAddSpend() {
+  document.getElementById('spendModalTitle').textContent='Add Purchase';
+  document.getElementById('mSpName').value='';
+  document.getElementById('mSpAmt').value='';
+  document.getElementById('mSpDate').value=today();
+  document.getElementById('mSpCat').value='food_fun';
+  document.getElementById('mSpCash').checked=false;
+  editSpendId=null;
+  document.getElementById('spendModal').classList.add('show');
+}
+function closeSpendModal(){document.getElementById('spendModal').classList.remove('show');}
+function saveSpend(){
+  const name=document.getElementById('mSpName').value.trim();
+  const amt=parseFloat(document.getElementById('mSpAmt').value)||0;
+  if(!name||!amt){alert('Enter a name and amount.');return;}
+  const item={id:editSpendId||++DB.nextId,date:document.getElementById('mSpDate').value||today(),name,cat:document.getElementById('mSpCat').value,amt,cash:document.getElementById('mSpCash').checked};
+  const m=getM();
+  if(editSpendId){const i=m.spending.findIndex(x=>x.id===editSpendId);if(i>=0)m.spending[i]=item;}
+  else m.spending.push(item);
+  saveDB();closeSpendModal();renderAll();
+}
+
+function setSpDate(mode, el) {
+  const now = new Date();
+  document.querySelectorAll('.dbtn').forEach(b => b.classList.remove('sel'));
+  if (mode === 'today') {
+    document.getElementById('spDate').value = today();
+    el.classList.add('sel');
+  } else if (mode === 'yesterday') {
+    const y = new Date(now); y.setDate(y.getDate() - 1);
+    document.getElementById('spDate').value = y.toISOString().slice(0,10);
+    el.classList.add('sel');
+  }
+  // manual: user typed/picked a date directly — no button highlighted
+}
+
+function addSpend(){
+  const merchant=document.getElementById('spMerchant').value.trim();
+  const name=document.getElementById('spName').value.trim()||merchant;
+  const amt=parseFloat(document.getElementById('spAmt').value)||0;
+  if(!merchant){alert('Enter a merchant or store name.');return;}
+  if(!amt){alert('Enter an amount.');return;}
+  const cat2=document.getElementById('spCat').value;
+  if(cat2==='car_maint'){
+    const carNote=document.getElementById('spCarNote').value.trim();
+    if(!carNote){alert('Please add a detail note for car maintenance (e.g. oil change, wiper blades).');document.getElementById('spCarNote').focus();return;}
+  }
+  const cat=document.getElementById('spCat').value;
+  // Prevent duplicate bill transfers
+  const billCats=['bill_ncsa','bill_ins','bill_phone','ncsa','insurance','phone'];
+  const billGroups={bill_ncsa:['bill_ncsa','ncsa'],bill_ins:['bill_ins','insurance'],bill_phone:['bill_phone','phone'],ncsa:['bill_ncsa','ncsa'],insurance:['bill_ins','insurance'],phone:['bill_phone','phone']};
+  if(billCats.includes(cat)){
+    const group=billGroups[cat]||[cat];
+    if(getM().spending.some(x=>group.includes(x.cat))){
+      const labels={bill_ncsa:'NCSA',bill_ins:'Car Insurance',bill_phone:'Phone Bill',ncsa:'NCSA',insurance:'Car Insurance',phone:'Phone Bill'};
+      alert((labels[cat]||cat)+' is already logged for this month. Delete the existing entry first if you need to correct it.');return;
+    }
+  }
+  const dateVal = document.getElementById('spDate') ? document.getElementById('spDate').value || today() : today();
+  const finalCat=document.getElementById('spCat').value;
+  const finalName=finalCat==='car_maint'?(document.getElementById('spCarNote').value.trim()||name):name;
+  getM().spending.push({id:++DB.nextId,date:dateVal,name:finalName,merchant,cat,amt,cash:document.getElementById('spCash').checked});
+  document.getElementById('spMerchant').value='';
+  document.getElementById('spName').value='';
+  document.getElementById('spAmt').value='';
+  document.getElementById('spCarNote').value='';
+  document.getElementById('carMaintNoteRow').style.display='none';
+  // reset date to today
+  const sd = document.getElementById('spDate');
+  if(sd){ sd.value=today(); document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('sel')); document.getElementById('dBtnToday').classList.add('sel'); }
+  saveDB();renderAll();
+}
+
+// ══════════════════════════════════════════
+// GOALS VIEW
+// ══════════════════════════════════════════
+// ── Shared tier calculation (used by renderGoals + renderOverview) ──
+function getGoals() {
+  const m = getM();
+  if(!m.goals) m.goals = { ncsa:200.00, insurance:53.62, phone:18.17, savingsGoalTier:'', savingsGoalAmt:0 };
+  return m.goals;
+}
+
+function calcTiers() {
+  const inc        = totalIncome();
+  const spend      = getM().spending.reduce((s,x)=>s+x.amt,0);
+  const saved      = inc - spend;
+  const savePct    = inc > 0 ? saved / inc : 0;
+  const g          = getGoals();
+  const totalNeeds = (g.ncsa||200) + (g.insurance||53.62) + (g.phone||18.17) + 120; // +gas avg
+
+  const bestThresh   = 0.80;
+  const betterThresh = 0.60;
+  const goodThresh   = 0.50;
+
+  const bestSave   = inc * bestThresh;
+  const betterSave = inc * betterThresh;
+  const goodSave   = inc * goodThresh;
+
+  const bestFunMax   = Math.max(inc - totalNeeds - bestSave,   0);
+  const betterFunMax = Math.max(inc - totalNeeds - betterSave, 0);
+  const goodFunMax   = Math.max(inc - totalNeeds - goodSave,   0);
+
+  // How much more she can spend and still hit each tier
+  const canStillSpendBest   = Math.max(bestSave   - saved, 0) > 0 ? 0 : Math.max(spend - (inc - bestSave),   0) * -1;
+  const canStillSpendBetter = Math.max(betterSave - saved, 0) > 0 ? 0 : Math.max(spend - (inc - betterSave), 0) * -1;
+
+  // Remaining budget to still hit each tier (positive = room left, negative = already over)
+  const roomForBest   = (inc - bestSave)   - spend;
+  const roomForBetter = (inc - betterSave) - spend;
+  const roomForGood   = (inc - goodSave)   - spend;
+
+  // Current tier achieved
+  let tier = 'needs_improvement';
+  if(savePct >= bestThresh)   tier = 'best';
+  else if(savePct >= betterThresh) tier = 'better';
+  else if(savePct >= goodThresh)   tier = 'good';
+
+  return { inc, spend, saved, savePct, totalNeeds,
+    bestSave, betterSave, goodSave,
+    bestFunMax, betterFunMax, goodFunMax,
+    roomForBest, roomForBetter, roomForGood,
+    tier };
+}
+
+function saveBillAmt(field, val) {
+  const g = getGoals();
+  const n = parseFloat(val);
+  if(!isNaN(n) && n >= 0) { g[field] = n; saveDB(); renderOverview(); renderSpendingTierTracker(); }
+}
+
+function setSavingsGoal(tier, amt) {
+  const g = getGoals();
+  g.savingsGoalTier = tier;
+  g.savingsGoalAmt  = amt;
+  saveDB(); renderOverview(); renderSpendingTierTracker();
+}
+
+function renderGoals() {
+  const g = getGoals();
+
+  // ── Editable bills grid ──
+  const billsGrid = document.getElementById('billsEditGrid');
+  if(billsGrid) {
+    const bills = [
+      { field:'ncsa',      label:'🏠 NCSA',         val: g.ncsa      || 200.00  },
+      { field:'insurance', label:'🚗 Car Insurance', val: g.insurance || 53.62   },
+      { field:'phone',     label:'📱 Phone Bill',    val: g.phone     || 18.17   },
+    ];
+    billsGrid.innerHTML = bills.map(b => `
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">${b.label}</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:var(--muted);font-size:14px;">$</span>
+          <input type="number" min="0" step="0.01" value="${b.val.toFixed(2)}"
+            onchange="saveBillAmt('${b.field}', this.value)"
+            style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:15px;font-weight:700;color:var(--text);font-family:inherit;width:100%;box-sizing:border-box;">
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px;">per month</div>
+      </div>`).join('');
+  }
+
+  // ── Savings goal picker ──
+  const sgPanel = document.getElementById('savingsGoalPanel');
+  if(sgPanel) {
+    const t = calcTiers();
+    const inc = t.inc;
+    const tiers = [
+      { key:'good',   label:'✅ Good',   pct:50, color:'#3dd6a3', bg:'rgba(61,214,163,.1)',  border:'rgba(61,214,163,.3)'  },
+      { key:'better', label:'✨ Better', pct:60, color:'#60a5fa', bg:'rgba(96,165,250,.1)',  border:'rgba(96,165,250,.3)'  },
+      { key:'best',   label:'🌟 Best',   pct:80, color:'#a78bfa', bg:'rgba(167,139,250,.1)', border:'rgba(167,139,250,.3)' },
+    ];
+    const customAmt = g.savingsGoalTier === 'custom' ? g.savingsGoalAmt : 0;
+    sgPanel.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+        ${tiers.map(t2 => {
+          const amt = inc > 0 ? inc * t2.pct / 100 : 0;
+          const sel = g.savingsGoalTier === t2.key;
+          return `<button onclick="setSavingsGoal('${t2.key}', ${amt.toFixed(2)})"
+            style="background:${sel ? t2.bg : 'var(--card2)'};border:2px solid ${sel ? t2.color : 'var(--border)'};border-radius:10px;padding:12px 10px;cursor:pointer;text-align:center;transition:all .18s;">
+            <div style="font-size:13px;font-weight:800;color:${t2.color};">${t2.label}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Save ${t2.pct}%</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;color:${t2.color};margin-top:4px;">${inc > 0 ? $f(inc * t2.pct / 100) : '—'}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">${inc > 0 ? 'based on '+$f(inc)+' earned' : 'log income first'}</div>
+          </button>`;
+        }).join('')}
+      </div>
+      ${g.savingsGoalTier ? `<div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13px;">
+        <span style="color:var(--muted);">Your goal this month: </span>
+        <strong style="color:var(--text);">${tiers.find(x=>x.key===g.savingsGoalTier)?.label||''} — save </strong>
+        <strong style="color:var(--mint);font-size:16px;">${$f(g.savingsGoalAmt)}</strong>
+        ${inc === 0 ? '<span style="color:var(--muted);font-size:11px;"> (update when income is logged)</span>' : ''}
+        <button onclick="setSavingsGoal('',0)" style="margin-left:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;">✕ clear</button>
+      </div>` : '<div style="font-size:12px;color:var(--muted);">Tap a tier above to set your savings goal for this month.</div>'}`;
+  }
+
+  const t = calcTiers();
+  const { inc, totalNeeds, bestSave, betterSave, goodSave, bestFunMax, betterFunMax, goodFunMax } = t;
+
+  const tp = document.getElementById('tiersPanel'); if(!tp) return; tp.innerHTML =
+    '<div class="tier tier-good">'
+    + '<div class="tier-badge tb-good">Good</div>'
+    + '<h4>Save 50% of income</h4>'
+    + '<div class="tier-row"><span>Total income</span><span>'+$f(inc)+'</span></div>'
+    + '<div class="tier-row"><span>Needs paid ✅</span><span>'+$f(totalNeeds)+'</span></div>'
+    + '<div class="tier-row"><span>💰 Save (50%)</span><span style="color:var(--mint)">'+$f(goodSave)+'</span></div>'
+    + '<div class="tier-row"><span>🎉 Max fun spending</span><span>'+$f(goodFunMax)+'</span></div>'
+    + '</div>'
+    + '<div class="tier tier-better">'
+    + '<div class="tier-badge tb-better">Better</div>'
+    + '<h4>Save 60% of income</h4>'
+    + '<div class="tier-row"><span>Total income</span><span>'+$f(inc)+'</span></div>'
+    + '<div class="tier-row"><span>Needs paid ✅</span><span>'+$f(totalNeeds)+'</span></div>'
+    + '<div class="tier-row"><span>💰 Save (60%)</span><span style="color:var(--mint)">'+$f(betterSave)+'</span></div>'
+    + '<div class="tier-row"><span>🎉 Max fun spending</span><span>'+$f(betterFunMax)+'</span></div>'
+    + '</div>'
+    + '<div class="tier tier-best">'
+    + '<div class="tier-badge tb-best">Best 🌟</div>'
+    + '<h4>Save 80% of income</h4>'
+    + '<div class="tier-row"><span>Total income</span><span>'+$f(inc)+'</span></div>'
+    + '<div class="tier-row"><span>Needs paid ✅</span><span>'+$f(totalNeeds)+'</span></div>'
+    + '<div class="tier-row"><span>💰 Save (80%)</span><span style="color:var(--mint)">'+$f(bestSave)+'</span></div>'
+    + '<div class="tier-row"><span>🎉 Max fun spending</span><span>'+$f(bestFunMax)+'</span></div>'
+    + '</div>';
+}
+
+// ══════════════════════════════════════════
+// HISTORY VIEW
+// ══════════════════════════════════════════
+function renderMonthManage() {
+  var el = document.getElementById('monthManageList');
+  if(!el) return;
+  var months = Object.keys(DB.months);
+  if(!months.length) { el.innerHTML = '<div style="font-size:12px;color:var(--muted);">No months yet.</div>'; return; }
+  el.innerHTML = '<div style="display:flex;flex-direction:column;gap:8px;">'
+    + months.map(function(m) {
+        var inc = ['bigJuds','whitePine','deposits','other','interest'].reduce(function(s,k){ return s+slotTotal(DB.months[m].income[k]||[]); },0);
+        var spend = DB.months[m].spending.reduce(function(s,x){ return s+x.amt; },0);
+        var isCurrent = m === currentMonth;
+        return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--card2);border:1px solid var(--border);border-radius:10px;">'
+          + '<div>'
+          + '<span style="font-size:13px;font-weight:700;color:var(--text);">' + m + '</span>'
+          + (isCurrent ? '<span style="font-size:10px;font-weight:700;color:var(--mint);margin-left:8px;">current</span>' : '')
+          + '<span style="font-size:11px;color:var(--muted);margin-left:10px);">in: ' + $f(inc) + ' · spent: ' + $f(spend) + '</span>'
+          + '</div>'
+          + (isCurrent ? '<span style="font-size:11px;color:var(--muted);">can\'t delete active month</span>'
+            : '<button onclick="deleteMonth(&quot;' + m + '&quot;)" style="background:rgba(255,107,138,.12);border:1px solid rgba(255,107,138,.3);color:var(--rose);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:sans-serif;">✕ Delete</button>')
+          + '</div>';
+      }).join('')
+    + '</div>';
+}
+
+function deleteMonth(m) {
+  if(m === currentMonth) { alert("You can\'t delete the month you\'re currently on. Switch to another month first."); return; }
+  if(!confirm('Delete ' + m + '? This cannot be undone.')) return;
+  delete DB.months[m];
+  saveDB();
+  renderMonthTabs();
+  renderHistory();
+}
+
+function renderHistory() {
+  renderMonthManage();
+  const months=Object.keys(DB.months);
+  const maxInc=Math.max(...months.map(m=>{
+    const inc=DB.months[m].income;
+    return ['bigJuds','whitePine','deposits','other','interest'].reduce((s,k)=>s+slotTotal(inc[k]||[]),0);
+  }),1);
+  const maxSpend=Math.max(...months.map(m=>DB.months[m].spending.reduce((s,x)=>s+x.amt,0)),1);
+  const maxVal=Math.max(maxInc,maxSpend);
+
+  document.getElementById('histBars').innerHTML=months.map(m=>{
+    const inc=['bigJuds','whitePine','deposits','other','interest'].reduce((s,k)=>s+slotTotal(DB.months[m].income[k]||[]),0);
+    const spend=DB.months[m].spending.reduce((s,x)=>s+x.amt,0);
+    const net=inc-spend;
+    return `<div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:5px">${m}</div>
+      <div class="hbar-row">
+        <div style="width:80px;font-size:11px;color:var(--mint);text-align:right;flex-shrink:0">Income</div>
+        <div class="hbar-outer"><div class="hbar-income" style="width:${inc/maxVal*100}%"><span class="hbar-val">${$f(inc)}</span></div></div>
+      </div>
+      <div class="hbar-row" style="margin-top:4px">
+        <div style="width:80px;font-size:11px;color:var(--rose);text-align:right;flex-shrink:0">Spending</div>
+        <div class="hbar-outer"><div class="hbar-spend" style="width:${spend/maxVal*100}%"><span class="hbar-val">${$f(spend)}</span></div></div>
+        <div class="hbar-meta" style="color:${net>=0?'var(--green)':'var(--red)'}"><strong>${net>=0?'+':'-'}${$f(net)}</strong></div>
+      </div>
+    </div>`;
+  }).join('<div style="height:10px"></div>');
+
+  // Category history table
+  const allCats=[...new Set(months.flatMap(m=>DB.months[m].spending.map(x=>x.cat)))];
+  let thead=`<thead><tr><th>Category</th>${months.map(m=>`<th style="text-align:right">${m}</th>`).join('')}</tr></thead>`;
+  let tbody='<tbody>'+allCats.map(cat=>`<tr>
+    <td style="font-weight:600">${CAT_LABELS[cat]||cat}</td>
+    ${months.map(m=>{
+      const amt=DB.months[m].spending.filter(x=>x.cat===cat).reduce((s,x)=>s+x.amt,0);
+      return `<td style="text-align:right;font-size:13px">${amt?$f(amt):'—'}</td>`;
+    }).join('')}
+  </tr>`).join('')+'</tbody>';
+  document.getElementById('histTable').innerHTML=thead+tbody;
+}
+
+// ══════════════════════════════════════════
+// MONTH MODAL
+// ══════════════════════════════════════════
+function openMonthModal(){
+  document.getElementById('mName').value='';
+  const sel=document.getElementById('mCopyFrom');
+  sel.innerHTML='<option value="">— Start fresh —</option>';
+  Object.keys(DB.months).forEach(m=>sel.innerHTML+=`<option value="${m}">${m}</option>`);
+  document.getElementById('monthModal').classList.add('show');
+}
+function closeMonthModal(){document.getElementById('monthModal').classList.remove('show');}
+function addMonth(){
+  const name=document.getElementById('mName').value.trim();
+  if(!name){alert('Enter a month name.');return;}
+  if(DB.months[name]){alert('Month already exists.');return;}
+  const src=document.getElementById('mCopyFrom').value;
+  DB.months[name]=src&&DB.months[src]?{
+    income:{bigJuds:DB.months[src].income.bigJuds.map(x=>({...x,amt:0})),whitePine:DB.months[src].income.whitePine.map(x=>({...x,amt:0})),deposits:DB.months[src].income.deposits.map(x=>({...x,amt:0})),other:DB.months[src].income.other.map(x=>({...x,amt:0}))},
+    spending:[]
+  }:emptyMonth();
+  currentMonth=name;
+  DB.currentMonth=name;
+  saveDB();
+  closeMonthModal();
+  renderAll();
+}
+
+// ══════════════════════════════════════════
+// VIEWS
+// ══════════════════════════════════════════
+function setView(v,btn){
+  currentView=v;
+  document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ['overview','income','spending','gas','history','reconcile'].forEach(id=>{
+    const el=document.getElementById('view-'+id);
+    if(el) el.style.display=v===id?'':'none';
+  });
+  if(v==='overview') renderOverview();
+  if(v==='income') renderIncomeView();
+  if(v==='spending') { renderSpending(); renderNeedsQuickLog(); }
+  if(v==='gas') renderGas();
+
+  if(v==='history') renderHistory();
+  if(v==='reconcile') renderReconcileMonthPicker();
+}
+
+
+
+// ══════════════════════════════════════════
+// MONTH-END RECONCILIATION
+// ══════════════════════════════════════════
+function renderReconcileMonthPicker() {
+  var sel = document.getElementById('reconcileMonth');
+  if(!sel) return;
+  var months = Object.keys(DB.months).sort();
+  sel.innerHTML = months.map(function(m){
+    return '<option value="'+m+'">'+m+'</option>';
+  }).join('');
+  // Default to most recent completed month (previous, not current)
+  if(months.length > 1) sel.value = months[months.length - 2];
+  else if(months.length === 1) sel.value = months[0];
+}
+
+function runReconcile() {
+  var monthKey = document.getElementById('reconcileMonth').value;
+  var text = document.getElementById('reconcileArea').value.trim();
+  var resultsEl = document.getElementById('reconcileResults');
+  if(!monthKey) { resultsEl.innerHTML='<span style="color:var(--rose)">Please select a month.</span>'; return; }
+  if(!text) { resultsEl.innerHTML='<span style="color:var(--muted)">Paste your bank statement above first.</span>'; return; }
+
+  var mData = DB.months[monthKey];
+  if(!mData) { resultsEl.innerHTML='<span style="color:var(--rose)">No data found for '+monthKey+'.</span>'; return; }
+
+  // ── Parse bank statement (same logic as paste tool) ──
+  var lines = text.split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l.length>0; });
+  var bankCharges = [];
+  var monthNames = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+  var yr = new Date().getFullYear();
+  var i = 0;
+  while(i < lines.length) {
+    var merchant = lines[i];
+    if(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d/.test(merchant) ||
+       /^\$[\d,]+\.\d{2}/.test(merchant) ||
+       /^Pending$/i.test(merchant) ||
+       /^[+-]?\$[\d,]+\.\d{2}/.test(merchant)) { i++; continue; }
+    var j = i + 1;
+    if(j < lines.length && /^Pending$/i.test(lines[j])) j++;
+    var dateStr = null;
+    if(j < lines.length && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d/.test(lines[j])) {
+      var dp = lines[j].match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})/);
+      if(dp) {
+        var mo = monthNames[dp[1]];
+        dateStr = yr+'-'+String(mo).padStart(2,'0')+'-'+String(parseInt(dp[2])).padStart(2,'0');
+      }
+      j++;
+    }
+    if(j < lines.length) {
+      var amtLine = lines[j];
+      var isIncome = /^\+\$/.test(amtLine);
+      var amtMatch = isIncome ? null : amtLine.match(/^\$?([\d,]+\.\d{2})/);
+      if(amtMatch && !isIncome) {
+        var amt = parseFloat(amtMatch[1].replace(/,/g,''));
+        var cleanDesc = merchant
+          .replace(/DBT CRD\s+\d+\s+\d+\s+/i,'')
+          .replace(/\s+LOC:.*$/i,'').replace(/\s+ID\d+.*/,'')
+          .replace(/\s+C#.*/,'').replace(/^PRI\s+/i,'').replace(/^PY\s+/i,'')
+          .replace(/\s+F\d{4,}.*/,'').replace(/\s+#\d+.*/,'').replace(/\s{2,}/g,' ').trim();
+        if(amt > 0.25 && dateStr) {
+          bankCharges.push({ merchant: merchant.trim(), desc: cleanDesc, date: dateStr, amt: amt });
+        }
+        i = j + 1; continue;
+      }
+    }
+    i++;
+  }
+
+  if(!bankCharges.length) {
+    resultsEl.innerHTML = '<span style="color:var(--rose)">No charges found. Make sure you pasted the full bank statement.</span>';
+    return;
+  }
+
+  var logged = mData.spending || [];
+
+  // ── Match bank charges to logged spending ──
+  // Use a copy of logged to track which ones got matched
+  var loggedMatched = logged.map(function(){ return false; });
+  var bankMatched   = bankCharges.map(function(){ return false; });
+
+  // First pass: exact date + amount match
+  bankCharges.forEach(function(bc, bi) {
+    logged.forEach(function(lx, li) {
+      if(bankMatched[bi] || loggedMatched[li]) return;
+      if(Math.abs(bc.amt - lx.amt) < 0.01 && bc.date === lx.date) {
+        bankMatched[bi] = true;
+        loggedMatched[li] = true;
+      }
+    });
+  });
+
+  // Second pass: same amount ± 2 days (for timezone/pending differences)
+  bankCharges.forEach(function(bc, bi) {
+    if(bankMatched[bi]) return;
+    logged.forEach(function(lx, li) {
+      if(bankMatched[bi] || loggedMatched[li]) return;
+      var diff = Math.abs(new Date(bc.date) - new Date(lx.date)) / 86400000;
+      if(Math.abs(bc.amt - lx.amt) < 0.01 && diff <= 2) {
+        bankMatched[bi] = true;
+        loggedMatched[li] = true;
+      }
+    });
+  });
+
+  var unmatchedBank   = bankCharges.filter(function(_, i){ return !bankMatched[i]; });
+  var unmatchedLogged = logged.filter(function(x, i){ return !loggedMatched[i] && !['bill_ncsa','bill_ins','bill_phone'].includes(x.cat); });
+  var matchedCount    = bankMatched.filter(Boolean).length;
+
+  // ── Render results ──
+  var html = '';
+
+  // ── Letter grade score ──
+  var totalBank = bankCharges.length;
+  var pct = totalBank > 0 ? Math.round(matchedCount / totalBank * 100) : 100;
+
+  // Grade thresholds
+  var grade, gradeColor, gradeBg, gradeBorder, gradeMsg;
+  if(pct === 100) {
+    grade='A+'; gradeColor='#a78bfa'; gradeBg='rgba(167,139,250,.12)'; gradeBorder='rgba(167,139,250,.4)';
+    gradeMsg='Perfect score! Every single debit charge is accounted for. You are on top of your money.';
+  } else if(pct >= 97) {
+    grade='A'; gradeColor='#818cf8'; gradeBg='rgba(129,140,248,.12)'; gradeBorder='rgba(129,140,248,.4)';
+    gradeMsg='Excellent tracking — just '+unmatchedBank.length+' charge'+(unmatchedBank.length>1?'s':'')+' slipped through. Add '+(unmatchedBank.length>1?'them':'it')+' below and you are done.';
+  } else if(pct >= 93) {
+    grade='A−'; gradeColor='#60a5fa'; gradeBg='rgba(96,165,250,.12)'; gradeBorder='rgba(96,165,250,.4)';
+    gradeMsg='Really solid month. A few debit charges were not logged — review them below.';
+  } else if(pct >= 90) {
+    grade='B+'; gradeColor='#34d399'; gradeBg='rgba(52,211,153,.12)'; gradeBorder='rgba(52,211,153,.4)';
+    gradeMsg='Good job overall. Review the '+unmatchedBank.length+' missing charges below to finish closing out the month.';
+  } else if(pct >= 87) {
+    grade='B'; gradeColor='#3dd6a3'; gradeBg='rgba(61,214,163,.12)'; gradeBorder='rgba(61,214,163,.4)';
+    gradeMsg='Decent tracking. A handful of charges were not logged — go through them below and add any that belong.';
+  } else if(pct >= 83) {
+    grade='B−'; gradeColor='#fbbf24'; gradeBg='rgba(251,191,36,.10)'; gradeBorder='rgba(251,191,36,.35)';
+    gradeMsg='Most charges are accounted for, but there are '+unmatchedBank.length+' gaps. Try to log debit charges the same day next month.';
+  } else if(pct >= 80) {
+    grade='C+'; gradeColor='#f59e0b'; gradeBg='rgba(245,158,11,.10)'; gradeBorder='rgba(245,158,11,.35)';
+    gradeMsg='Getting there — about 1 in 5 charges went unlogged. Review below and try to catch more next month.';
+  } else if(pct >= 77) {
+    grade='C'; gradeColor='#fb923c'; gradeBg='rgba(251,146,60,.10)'; gradeBorder='rgba(251,146,60,.35)';
+    gradeMsg='Several charges were missed. Pasting your bank transactions weekly makes month-end much easier.';
+  } else if(pct >= 73) {
+    grade='C−'; gradeColor='#f97316'; gradeBg='rgba(249,115,22,.10)'; gradeBorder='rgba(249,115,22,.35)';
+    gradeMsg='Quite a few gaps this month. Try the weekly bank paste in the Spending tab to stay caught up.';
+  } else if(pct >= 70) {
+    grade='D+'; gradeColor='#ef4444'; gradeBg='rgba(239,68,68,.10)'; gradeBorder='rgba(239,68,68,.35)';
+    gradeMsg='A lot of charges were not tracked. The good news is you can add them all below right now.';
+  } else if(pct >= 60) {
+    grade='D'; gradeColor='#dc2626'; gradeBg='rgba(220,38,38,.10)'; gradeBorder='rgba(220,38,38,.35)';
+    gradeMsg='More than a third of your debit charges were not logged. This month needs some catch-up work.';
+  } else {
+    grade='F'; gradeColor='#be123c'; gradeBg='rgba(190,18,60,.10)'; gradeBorder='rgba(190,18,60,.35)';
+    gradeMsg='Most charges were not logged this month. Start fresh — add all the missing ones below and set a reminder to log daily next month.';
+  }
+
+  html += '<div style="background:'+gradeBg+';border:2px solid '+gradeBorder+';border-radius:14px;padding:18px 20px;margin-bottom:18px;display:flex;align-items:center;gap:18px;">'
+    + '<div style="font-family:Playfair Display,serif;font-size:52px;font-weight:900;color:'+gradeColor+';line-height:1;flex-shrink:0;letter-spacing:-2px;">'+grade+'</div>'
+    + '<div style="flex:1;">'
+    + '<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;">'+matchedCount+' of '+totalBank+' charges matched &nbsp;<span style="font-size:12px;color:'+gradeColor+';font-weight:800;">('+pct+'%)</span></div>'
+    + '<div style="height:7px;border-radius:4px;background:var(--card2);overflow:hidden;margin-bottom:8px;">'
+    + '<div style="height:100%;width:'+pct+'%;background:'+gradeColor+';border-radius:4px;transition:width .6s;"></div>'
+    + '</div>'
+    + '<div style="font-size:12px;color:var(--muted);line-height:1.5;">'+gradeMsg+'</div>'
+    + '</div>'
+    + '</div>';
+
+  // Unmatched bank charges (missing from budget)
+  if(unmatchedBank.length) {
+    html += '<div style="margin-bottom:18px;">'
+      + '<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--rose);margin-bottom:8px;">⚠️ '+unmatchedBank.length+' charge'+(unmatchedBank.length>1?'s':'')+' from your bank NOT in your budget</div>'
+      + '<div style="font-size:11px;color:var(--muted);margin-bottom:10px;">These appeared in your bank statement but have no matching entry in your spending log. Review each and add if needed.</div>';
+    html += unmatchedBank.map(function(bc, idx) {
+      var guess = guessCategory(bc.merchant);
+      var catOpts = reconcileCatOptions(guess);
+      return '<div id="rec_'+idx+'" style="padding:10px 0;border-bottom:1px solid var(--border);">'
+        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">'
+        + '<span style="font-size:11px;color:var(--muted);width:60px;flex-shrink:0;">'+bc.date.slice(5)+' <span style="font-size:10px;opacity:.7">'+dayLabel(bc.date)+'</span></span>'
+        + '<span style="flex:1;font-size:13px;font-weight:700;color:var(--text);">'+bc.desc+'</span>'
+        + '<span style="font-weight:700;color:var(--rose);font-size:14px;">$'+bc.amt.toFixed(2)+'</span>'
+        + '</div>'
+        + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-left:68px;">'
+        + '<select style="flex:1;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;color:var(--text);font-family:sans-serif;" id="reccat_'+idx+'">' + catOpts + '</select>'
+        + '<button onclick="addReconcileItem('+idx+','+JSON.stringify(bc).replace(/</g,'&lt;')+')" style="background:var(--rose);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:sans-serif;flex-shrink:0;">+ Add to Budget</button>'
+        + '<button onclick="ignoreReconcileItem('+idx+')" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:sans-serif;flex-shrink:0;">✓ Ignore</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+    html += '</div>';
+  } else {
+    html += '<div style="background:rgba(61,214,163,.1);border:1px solid rgba(61,214,163,.3);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--mint);font-weight:700;">✅ All bank charges are accounted for in your budget!</div>';
+  }
+
+  // Note about cash — not checked here
+  html += '<div style="font-size:11px;color:var(--muted);background:var(--card2);border-radius:8px;padding:9px 12px;margin-top:4px;">'
+    + '💡 <strong>Cash purchases are not checked here</strong> — this tool only verifies your debit card charges. Tips, cash spending, and manually-entered income are trusted as entered.'
+    + '</div>';
+
+
+
+  resultsEl.innerHTML = html;
+  // Store for addReconcileItem
+  window._reconcileCharges = unmatchedBank;
+}
+
+function reconcileCatOptions(selected) {
+  var cats = [
+    ['gas','⛽ Gas'],['food_fun','🥤 Food & Drinks'],['groceries_spend','🛒 Groceries'],
+    ['shopping_need','🛍 Shopping — Necessary'],['shopping_want','🛍 Shopping — Unnecessary'],
+    ['shopping','🛍 Shopping (unspecified)'],['personal_need','💅 Personal — Necessary'],
+    ['personal_want','💅 Personal — Unnecessary'],['personal','💅 Personal (unspecified)'],
+    ['clothing_need','👗 Clothing — Necessary'],['clothing_want','👗 Clothing — Unnecessary'],
+    ['car_maint','🔧 Car Maintenance'],['car_tires','🛞 Car Tires'],
+    ['bill_ncsa','🏠 NCSA Transfer'],['bill_ins','🚗 Insurance Transfer'],['bill_phone','📱 Phone Transfer'],
+    ['review','❓ Needs Review'],['other','📌 Other']
+  ];
+  return cats.map(function(c){ return '<option value="'+c[0]+'"'+(c[0]===selected?' selected':'')+'>'+c[1]+'</option>'; }).join('');
+}
+
+function addReconcileItem(idx, bc) {
+  var charges = window._reconcileCharges;
+  var charge = charges ? charges[idx] : bc;
+  if(!charge) return;
+  var cat = document.getElementById('reccat_'+idx).value;
+  var monthKey = document.getElementById('reconcileMonth').value;
+  var mData = DB.months[monthKey];
+  if(!mData) return;
+  if(!mData.spending) mData.spending = [];
+  mData.spending.push({
+    id: ++DB.nextId,
+    date: charge.date,
+    name: charge.desc,
+    merchant: charge.merchant || charge.desc,
+    rawLine: charge.merchant || '',
+    cat: cat,
+    amt: charge.amt,
+    cash: false
+  });
+  saveDB();
+  var row = document.getElementById('rec_'+idx);
+  if(row) { row.style.opacity='.4'; row.style.pointerEvents='none'; row.querySelector('button').textContent='✓ Added'; }
+}
+
+function ignoreReconcileItem(idx) {
+  var row = document.getElementById('rec_'+idx);
+  if(row) { row.style.opacity='.3'; row.style.pointerEvents='none'; }
+}
+
+// ══════════════════════════════════════════
+// GAS TRACKER
+// ══════════════════════════════════════════
+const WORK_ROUTES = {
+  bigJuds:   { label:"Big Jud's", miles: 3.54, color:'var(--rose)' },
+  whitePine: { label:'White Pine Spa', miles: 1.20, color:'var(--mint)' },
+  church:    { label:'Church', miles: 2.50, color:'var(--sky)' }
+};
+const FUN_CITIES = [
+  {name:'St. Anthony', miles:10},
+  {name:'Rexburg',     miles:30},
+  {name:'Idaho Falls', miles:62},
+  {name:'Island Park', miles:50},
+  {name:'West Yellowstone', miles:90},
+  {name:'Pocatello',   miles:130},
+];
+const MPG = 20;
+
+function onModalGasPriceChange(v) {
+  var price = parseFloat(v) || getGasPrice();
+  DB.gasPrice = price;
+  saveDB();
+  // Recalculate cost live
+  if(_gasTripPending) {
+    var cost = (_gasTripPending.miles / MPG) * price;
+    _gasTripPending.cost = cost;
+    var el = document.getElementById('gtCost');
+    if(el) el.textContent = '$' + cost.toFixed(2);
+  }
+}
+
+function setStation(id, el) {
+  // Just visually highlight which station link was clicked — price entry is manual
+  document.querySelectorAll('#stationDaves,#stationWalmart').forEach(function(a){
+    a.style.borderColor='var(--border)'; a.style.background='transparent'; a.style.color='var(--muted)';
+  });
+  el.style.borderColor='var(--gold)'; el.style.background='rgba(245,200,66,.12)'; el.style.color='var(--gold)';
+  DB.gasStation = id; saveDB();
+}
+
+function getGasPrice() {
+  return parseFloat(DB.gasPrice || 3.20);
+}
+function saveGasPrice(v) {
+  DB.gasPrice = parseFloat(v) || 3.20;
+  saveDB();
+  renderGas();
+}
+function tripCost(miles) {
+  return (miles / MPG) * getGasPrice();
+}
+
+function ensureGasData() {
+  const m = getM();
+  if(!m.workTrips) m.workTrips = { bigJuds:[], whitePine:[], church:[] };
+  if(!m.funTrips)  m.funTrips  = [];
+}
+
+// ── Gas trip modal state ──
+var _gasTripPending = null; // { type:'work'|'fun', job, dest, miles, cost, needOverride }
+
+function openGasTripModal(type, job, dest, miles) {
+  const cost = tripCost(miles);
+  const gp   = getGasPrice();
+  const isChurch = job === 'church';
+  const needOverride = (type==='work' && !isChurch) ? 'need' : 'want';
+  _gasTripPending = { type, job, dest, miles, cost, needOverride };
+  document.getElementById('gasTripModalTitle').textContent =
+    isChurch ? '⛪ Log Church Trip' :
+    type==='work' ? '⛽ Log Work Trip' : '⛽ Log Fun Trip';
+  document.getElementById('gtDest').textContent      = dest;
+  document.getElementById('gtMiles').textContent     = miles + ' mi RT';
+  var gpInp = document.getElementById('gtGasPriceInput'); if(gpInp) { gpInp.value = gp.toFixed(2); }
+  document.getElementById('gtCost').textContent      = '$' + cost.toFixed(2);
+  document.getElementById('gtDate').value            = today();
+  document.getElementById('gtName').value            =
+    isChurch ? 'Church trip' :
+    type==='work' ? dest + ' work trip' : 'Fun trip — ' + dest;
+  const note = document.getElementById('gtTypeNote');
+  if(type==='work' && !isChurch) {
+    note.style.cssText = 'background:rgba(61,214,163,.08);border:1px solid rgba(61,214,163,.2);color:var(--mint);margin-bottom:14px;padding:10px 12px;border-radius:8px;font-size:12px;';
+    note.innerHTML = '✅ This counts as a <strong>Need</strong> — work gas is a required expense.';
+  } else if(isChurch) {
+    note.style.cssText = 'background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);color:var(--sky);margin-bottom:14px;padding:10px 12px;border-radius:8px;font-size:12px;';
+    note.innerHTML = '⛪ This counts as a <strong>Want</strong> — church gas comes out of your personal spending.';
+  }
+  document.getElementById('gasTripModal').classList.add('show');
+}
+
+function closeGasTripModal() {
+  document.getElementById('gasTripModal').classList.remove('show');
+  _gasTripPending = null;
+}
+
+function confirmGasTrip() {
+  if(!_gasTripPending) return;
+  // Grab price from modal input in case user changed it
+  var gpInp = document.getElementById('gtGasPriceInput');
+  if(gpInp && parseFloat(gpInp.value) > 0) {
+    DB.gasPrice = parseFloat(gpInp.value);
+    saveDB();
+    _gasTripPending.cost = (_gasTripPending.miles / MPG) * DB.gasPrice;
+  }
+  ensureGasData();
+  const m    = getM();
+  const p    = _gasTripPending;
+  const date = document.getElementById('gtDate').value || today();
+  const name = document.getElementById('gtName').value.trim() || p.dest;
+  const cost = parseFloat(p.cost.toFixed(2));
+  const id   = ++DB.nextId;
+
+  // Save to spending immediately
+  m.spending.push({ id, date, name, cat:'gas', amt:cost, cash:false, needOverride:p.needOverride });
+
+  // Also record in gas tracker (for monthly gas summary) — marked logged:true always
+  if(p.type==='work') {
+    m.workTrips[p.job].push({ id:++DB.nextId, date, miles:p.miles, cost:parseFloat(p.cost.toFixed(3)), logged:true });
+  }
+
+  saveDB();
+  closeGasTripModal();
+  renderGas();
+  renderSpending();
+  renderOverview();
+}
+
+function addWorkTrip(job) {
+  const route = WORK_ROUTES[job];
+  openGasTripModal('work', job, route.label, route.miles);
+}
+
+
+
+function deleteWorkTrip(id, job) {
+  ensureGasData();
+  const m = getM();
+  // Also remove the corresponding spending entry if it exists (same id recorded)
+  const trip = m.workTrips[job].find(t=>t.id===id);
+  m.workTrips[job] = m.workTrips[job].filter(t=>t.id!==id);
+  saveDB(); renderGas(); renderSpending();
+}
+
+
+
+function tripRow(t, job, type, gp) {
+  var route = type==='work' ? WORK_ROUTES[job] : null;
+  var cost = (t.miles/MPG*gp).toFixed(2);
+  var color = type==='work' ? route.color : 'var(--rose)';
+  var label = type==='work' ? 'needed gas' : 'fun gas';
+  var labelColor = type==='work' ? 'var(--muted)' : 'var(--rose)';
+  var logBtn = '<span class="trip-log trip-logged">✓ In Spending</span>';
+  var delBtn = type==='work'
+    ? '<button onclick="deleteWorkTrip('+t.id+',\''+job+'\')" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px;">✕</button>'
+    : '<button onclick="deleteFunTrip('+t.id+')" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px;">✕</button>';
+  var destLabel = type==='fun' ? '<span style="font-size:13px;font-weight:600;">'+t.dest+'</span>' : '';
+  var onchange = type==='work'
+    ? 'updateTripDate('+t.id+',\''+job+'\',\'work\',this.value)'
+    : 'updateTripDate('+t.id+',\'funTrips\',\'fun\',this.value)';
+  return '<div class="trip-row">'
+    + '<div style="display:flex;gap:6px;align-items:center;flex:1;flex-wrap:wrap;">'
+    + '<input type="date" value="'+t.date+'" style="background:transparent;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:sans-serif;" onchange="'+onchange+'">'
+    + destLabel
+    + '<span class="trip-mi">'+t.miles+' mi RT</span>'
+    + '<span class="trip-cost" style="color:'+color+'">$'+cost+'</span>'
+    + '<span style="font-size:10px;color:'+labelColor+'">'+label+'</span>'
+    + '</div>'
+    + logBtn
+    + delBtn
+    + '</div>';
+}
+
+function renderGas() {
+  ensureGasData();
+  const m = getM();
+  const gp = getGasPrice();
+  const cpm = (1/MPG*gp).toFixed(4);
+
+  // Work trips
+  ['bigJuds','whitePine','church'].forEach(function(job) {
+    const route = WORK_ROUTES[job];
+    const el = document.getElementById(job+'Trips');
+    if(!el) return;
+    const trips = m.workTrips[job] || [];
+    el.innerHTML = trips.length
+      ? trips.map(function(t){ return tripRow(t, job, 'work', gp); }).join('')
+      : '<div style="font-size:12px;color:var(--muted);padding:4px 0">No shifts logged yet — tap "+ Add Shift" below.</div>';
+  });
+
+  // Work trip summary
+  let totalWorkMiles=0, totalWorkCost=0;
+  ['bigJuds','whitePine','church'].forEach(function(job) {
+    (m.workTrips[job]||[]).forEach(function(t){ totalWorkMiles+=t.miles; totalWorkCost+=(t.miles/MPG*gp); });
+  });
+  const ws = document.getElementById('workTripSummary');
+  if(ws) {
+    ws.style.display = totalWorkMiles>0 ? 'block':'none';
+    const wtEl = document.getElementById('workTripTotal');
+    const wmEl = document.getElementById('workTripMiles');
+    if(wtEl) wtEl.textContent = '$'+totalWorkCost.toFixed(2)+' needed gas';
+    if(wmEl) wmEl.textContent = totalWorkMiles.toFixed(1)+' total miles to work this week';
+  }
+
+  // Monthly summary
+  const workGas = ['bigJuds','whitePine','church'].reduce(function(s,job){return s+(m.workTrips[job]||[]).reduce(function(a,t){return a+(t.miles/MPG*gp);},0);},0);
+  const totalShifts = Math.max((m.workTrips.bigJuds.length+m.workTrips.whitePine.length+(m.workTrips.church||[]).length),1);
+  const perShift = workGas > 0 ? (workGas / totalShifts).toFixed(2) : '0.00';
+  const allGasSpend = m.spending.filter(function(x){ return x.cat==='gas'; }).reduce(function(s,x){ return s+x.amt; },0);
+  const extraGas = Math.max(allGasSpend - workGas, 0);
+  const el = document.getElementById('gasMonthlySummary');
+  if(el) {
+    el.innerHTML =
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px;">'
+      + '<div class="sc"><div class="lbl">⛽ Total Gas Spent</div><div class="val" style="font-size:20px">$'+allGasSpend.toFixed(2)+'</div><div class="sub">from Spending tab</div></div>'
+      + '<div class="sc"><div class="lbl">✅ Required Gas</div><div class="val" style="font-size:20px;color:var(--mint)">$'+workGas.toFixed(2)+'</div><div class="sub">work shifts logged</div></div>'
+      + '<div class="sc"><div class="lbl">⚠️ Extra Gas</div><div class="val" style="font-size:20px;color:var(--gold)">$'+extraGas.toFixed(2)+'</div><div class="sub">above required trips</div></div>'
+      + '<div class="sc"><div class="lbl">📍 Per Shift</div><div class="val" style="font-size:20px;color:var(--gold)">$'+perShift+'</div><div class="sub">avg work trip cost</div></div>'
+      + '</div>'
+      + '<div style="font-size:12px;color:var(--muted);line-height:1.8;padding:10px 14px;background:var(--card2);border-radius:8px;border:1px solid var(--border);">'
+      + '<strong style="color:var(--text)">What this means:</strong> You spent <strong style="color:var(--text)">$'+allGasSpend.toFixed(2)+'</strong> on gas this month. '
+      + '<strong style="color:var(--mint)">$'+workGas.toFixed(2)+'</strong> of that was required just to get to work'
+      + (extraGas > 0 ? ', and <strong style="color:var(--gold)">$'+extraGas.toFixed(2)+'</strong> went to other driving.' : ' — every gas dollar was a work trip.')
+      + ' Your work trips averaged about <strong style="color:var(--gold)">$'+perShift+' per shift</strong> in gas.'
+      + '</div>';
+  }
+}
+
+function updateTripDate(id, job, type, val) {
+  ensureGasData();
+  const m = getM();
+  if(type==='work') {
+    const t = (m.workTrips[job]||[]).find(x=>x.id===id);
+    if(t) { t.date=val; saveDB(); }
+  }
+}
+
+
+// ══════════════════════════════════════════
+// GOOGLE DRIVE SYNC
+// ══════════════════════════════════════════
+const GD = {
+  CLIENT_ID: '932478338947-b4eiu9avc75fhqhag3hibbhv7rfdtuuj.apps.googleusercontent.com',
+  SCOPE: 'https://www.googleapis.com/auth/drive.file',
+  FILE_NAME: 'kenzie-budget-backup.json',
+  fileId: localStorage.getItem('gd_file_id') || null,
+  token: null,
+  syncing: false
+};
+
+function gdSetLabel(txt, spin=false) {
+  const el = document.getElementById('gdrive-label');
+  if (el) el.textContent = spin ? '⏳ ' + txt : txt;
+}
+
+function gdSignIn() {
+  return new Promise((resolve, reject) => {
+    const client = google.accounts.oauth2.initTokenClient({
+      client_id: GD.CLIENT_ID,
+      scope: GD.SCOPE,
+      callback: (resp) => {
+        if (resp.error) { reject(resp.error); return; }
+        GD.token = resp.access_token;
+        resolve(resp.access_token);
+      }
+    });
+    client.requestAccessToken({ prompt: '' });
+  });
+}
+
+async function gdFetch(url, opts={}) {
+  const headers = { 'Authorization': 'Bearer ' + GD.token, ...opts.headers };
+  const res = await fetch(url, { ...opts, headers });
+  if (res.status === 401) { GD.token = null; throw new Error('auth'); }
+  return res;
+}
+
+async function gdFindFile() {
+  const q = encodeURIComponent(`name='${GD.FILE_NAME}' and trashed=false`);
+  const res = await gdFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id,name,modifiedTime)`);
+  const data = await res.json();
+  return data.files && data.files.length ? data.files[0] : null;
+}
+
+async function gdSave() {
+  if (GD.syncing) return;
+  GD.syncing = true;
+  gdSetLabel('Saving...', true);
+  try {
+    if (!GD.token) await gdSignIn();
+    const body = JSON.stringify(DB, null, 2);
+    const meta = { name: GD.FILE_NAME, mimeType: 'application/json' };
+
+    // Find existing file if we don't have an ID
+    if (!GD.fileId) {
+      const found = await gdFindFile();
+      if (found) { GD.fileId = found.id; localStorage.setItem('gd_file_id', GD.fileId); }
+    }
+
+    let res;
+    if (GD.fileId) {
+      // Update existing
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify(meta)], {type:'application/json'}));
+      form.append('file', new Blob([body], {type:'application/json'}));
+      res = await gdFetch(
+        `https://www.googleapis.com/upload/drive/v3/files/${GD.fileId}?uploadType=multipart`,
+        { method: 'PATCH', body: form }
+      );
+    } else {
+      // Create new
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify(meta)], {type:'application/json'}));
+      form.append('file', new Blob([body], {type:'application/json'}));
+      res = await gdFetch(
+        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+        { method: 'POST', body: form }
+      );
+      const created = await res.json();
+      GD.fileId = created.id;
+      localStorage.setItem('gd_file_id', GD.fileId);
+    }
+
+    if (res.ok) {
+      gdSetLabel('✓ Saved to Drive');
+      setTimeout(() => gdSetLabel('Save to Drive'), 3000);
+    } else {
+      throw new Error('save failed');
+    }
+  } catch(e) {
+    console.error('Drive save error:', e);
+    gdSetLabel('Save to Drive');
+    if (e.message === 'auth') {
+      gdSetLabel('Sign in & Save');
+    } else {
+      alert('Drive save failed — your data is still saved locally.\n\n' + e.message);
+    }
+  }
+  GD.syncing = false;
+}
+
+async function gdLoad() {
+  gdSetLabel('Loading...', true);
+  try {
+    if (!GD.token) await gdSignIn();
+    if (!GD.fileId) {
+      const found = await gdFindFile();
+      if (!found) { gdSetLabel('Save to Drive'); alert('No backup found in Drive. Your current data is loaded.'); return; }
+      GD.fileId = found.id;
+      localStorage.setItem('gd_file_id', GD.fileId);
+    }
+    const res = await gdFetch(`https://www.googleapis.com/drive/v3/files/${GD.fileId}?alt=media`);
+    const data = await res.json();
+    DB = data;
+    saveDB();
+    renderAll();
+    gdSetLabel('✓ Loaded from Drive');
+    setTimeout(() => gdSetLabel('Save to Drive'), 3000);
+  } catch(e) {
+    console.error('Drive load error:', e);
+    gdSetLabel('Save to Drive');
+    alert('Could not load from Drive — your local data is unchanged.');
+  }
+}
+
+function gdriveAction() {
+  // If we already have a token, show save/load choice; otherwise just save (triggers sign-in)
+  if (GD.token) {
+    const choice = confirm('Click OK to SAVE to Google Drive\nClick Cancel to LOAD from Google Drive');
+    if (choice) gdSave(); else gdLoad();
+  } else {
+    gdSave();
+  }
+}
+
+// Auto-save to Drive 10 seconds after any saveDB call (debounced)
+const _origSaveDB = saveDB;
+let _gdAutoTimer = null;
+saveDB = function() {
+  _origSaveDB();
+  if (GD.token) {
+    clearTimeout(_gdAutoTimer);
+    _gdAutoTimer = setTimeout(gdSave, 10000);
+  }
+};
+
+// ══════════════════════════════════════════
+// EXPORT / IMPORT
+// ══════════════════════════════════════════
+function exportData(){
+  const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);
+  a.download='kenzie-budget-backup.json';
+  a.click();
+}
+
+// ══════════════════════════════════════════
+// RENDER ALL
+// ══════════════════════════════════════════
+function renderAll(){
+  renderMonthTabs();
+  if(currentView==='overview') renderOverview();
+  if(currentView==='income') renderIncomeView();
+  if(currentView==='spending') { renderSpending(); renderNeedsQuickLog(); }
+  if(currentView==='gas') renderGas();
+
+  if(currentView==='history') renderHistory();
+}
+
+
+function toggleChk(btn) {
+  const body = document.getElementById('chkBody');
+  const arrow = document.getElementById('chkArrow');
+  const open = body.classList.toggle('open');
+  arrow.classList.toggle('open', open);
+}
+
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');}));
+const _initDate = document.getElementById('spDate');
+if(_initDate) _initDate.value = today();
+renderAll();
+
+// ══════════════════════════════════════════
+// PIN LOCK
+// ══════════════════════════════════════════
+(function(){
+  const PIN = '223343'; // PIN
+  const SESSION_KEY = 'nbv_unlocked';
+  let entered = '';
+
+  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    document.getElementById('pin-screen').classList.add('hidden');
+    return;
+  }
+
+  const dotsEl  = document.getElementById('pinDots');
+  const errorEl = document.getElementById('pinError');
+  const keypadEl= document.getElementById('pinKeypad');
+  const screen  = document.getElementById('pin-screen');
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < PIN.length; i++) {
+      const d = document.createElement('div');
+      d.className = 'pin-dot' + (i < entered.length ? ' filled' : '');
+      dotsEl.appendChild(d);
+    }
+  }
+
+  const keys = [
+    {d:'1', s:''},
+    {d:'2', s:'ABC'},
+    {d:'3', s:'DEF'},
+    {d:'4', s:'GHI'},
+    {d:'5', s:'JKL'},
+    {d:'6', s:'MNO'},
+    {d:'7', s:'PQRS'},
+    {d:'8', s:'TUV'},
+    {d:'9', s:'WXYZ'},
+    {d:'⌫', s:''},
+    {d:'0', s:'+'},
+    {d:'✓', s:''}
+  ];
+  keys.forEach(k => {
+    const btn = document.createElement('button');
+    btn.className = 'pin-key' + (k.d === '⌫' ? ' del' : '');
+    btn.innerHTML = k.s
+      ? `<div style="display:flex;flex-direction:column;align-items:center;gap:1px"><span>${k.d}</span><span style="font-size:8px;letter-spacing:.1em;color:#4a6a4a;font-weight:400">${k.s}</span></div>`
+      : k.d;
+    btn.addEventListener('click', () => handleKey(k.d));
+    keypadEl.appendChild(btn);
+  });
+
+  function handleKey(k) {
+    errorEl.textContent = '';
+    if (k === '⌫') {
+      entered = entered.slice(0, -1);
+    } else if (k === '✓') {
+      checkPin(); return;
+    } else {
+      if (entered.length >= PIN.length) return;
+      entered += k;
+      if (entered.length === PIN.length) setTimeout(checkPin, 120);
+    }
+    buildDots();
+  }
+
+  function checkPin() {
+    if (entered === PIN) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      screen.style.transition = 'opacity .3s';
+      screen.style.opacity = '0';
+      setTimeout(() => screen.classList.add('hidden'), 300);
+    } else {
+      errorEl.textContent = 'Incorrect PIN — try again';
+      entered = '';
+      buildDots();
+      dotsEl.style.transform = 'translateX(8px)';
+      setTimeout(() => dotsEl.style.transform = 'translateX(-8px)', 80);
+      setTimeout(() => dotsEl.style.transform = 'translateX(0)', 160);
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (screen.classList.contains('hidden')) return;
+    if (e.key >= '0' && e.key <= '9') handleKey(e.key);
+    else if (e.key === 'Backspace') handleKey('⌫');
+    else if (e.key === 'Enter') handleKey('✓');
+  });
+
+  buildDots();
+})();
+</script>
+</body>
+</html>
